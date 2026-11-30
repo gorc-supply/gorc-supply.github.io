@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia de dados na Azure · Gabriel Cunha</title>
+<meta name="description" content="Série de quatro projetos de engenharia de dados na Azure, do bootcamp Microsoft AI for Tech – Azure Databricks (DIO): Azure Data Factory, Self-hosted IR, Data Lake, Azure Databricks com Unity Catalog e Delta, e CI/CD no Azure DevOps.">
+<meta name="keywords" content="Azure, Azure Data Factory, Azure Databricks, Azure DevOps, Unity Catalog, Delta Lake, ADLS Gen2, CI/CD, ARM, Bicep, engenharia de dados, supply chain">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Engenharia de dados na Azure · Gabriel Cunha">
+<meta property="og:description" content="Quatro projetos na Azure: custos sob controle, ingestão de um ERP local para o Data Lake, notebooks no Databricks com IA e CI/CD, e Data Factory versionado no Azure DevOps.">
+<meta property="og:url" content="https://gorc-supply.github.io/azure.html">
+<meta property="og:image" content="https://gorc-supply.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23c9a96e'%3Eg.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261130">
+</head>
+<body data-page="azure">
+
+<div class="bar" data-i="bar">Disponível para vagas de <b>dados, BI e desenvolvimento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+
+<nav aria-label="Principal">
+  <div class="w">
+    <a class="logo" href="index.html" data-pg="index.html"><img src="img/gabriel.webp" alt=""><span class="nm">gabriel<span>.cunha</span></span></a>
+    <div class="nl"><a href="index.html#metodo" data-pg="index.html#metodo" data-i="n1">Como trabalho</a><a href="index.html#projetos" data-pg="index.html#projetos" data-i="n2">Projetos</a><a href="index.html#historias" data-pg="index.html#historias" data-i="n6">Histórias</a><a href="index.html#trajetoria" data-pg="index.html#trajetoria" data-i="n3">Trajetória</a><a href="index.html#ferramentas" data-pg="index.html#ferramentas" data-i="n4">Ferramentas</a></div>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+    <a class="b sm" href="curriculo.html" data-i="cv">Currículo</a>
+  </div>
+</nav>
+
+<header class="ph" id="topo">
+  <div class="w">
+    <a class="bk" href="index.html#projetos" data-pg="index.html#projetos" data-i="zb">← Todos os temas</a>
+    <div data-i="zp5"><h1>Engenharia de dados na Azure</h1><p>Quatro projetos do bootcamp Microsoft AI for Tech – Azure Databricks (DIO, patrocinado pela Microsoft), todos em cima do mesmo ERP fictício de almoxarifado. A série cresce em camadas: primeiro o controle de custo, depois a ingestão de um banco local para o Data Lake, depois notebooks com IA e CI/CD e, por fim, o versionamento do Data Factory no Azure DevOps. Tudo foi criado por código e apagado ao fim de cada desafio, com poucos reais de crédito de avaliação na série.</p></div>
+    <nav class="tabs" aria-label="Temas"><a href="opme.html" data-pg="opme.html" data-i="zh1">OPME e saúde</a><a href="planejamento.html" data-pg="planejamento.html" data-i="zh2">Planejamento e estoque</a><a href="dados.html" data-pg="dados.html" data-i="zh3">Análise de dados e BI</a><a href="azure.html" data-pg="azure.html" data-i="zh5" aria-current="page">Engenharia de dados na Azure</a><a href="outros.html" data-pg="outros.html" data-i="zh4">Desenvolvimento e outros</a></nav>
+  </div>
+</header>
+
+<main class="w">
+
+<section class="sec" id="projetos">
+  <div class="st"><h2 data-i="n2">Projetos</h2></div>
+  <div class="pg">
+    <article class="pc wide">
+      <div class="m" data-open="az1"><img src="img/az1-dashboard-t.webp" alt="Dashboard do Desafio 1 no portal da Azure: atalhos de análise de custo e budgets, recursos do grupo e gráficos de execuções do pipeline nas últimas 24 horas." width="960" height="540" loading="lazy"></div>
+      <div class="in">
+        <h3 data-i="a1h">01 · Data Factory com governança de custos <span class="pill pv">Concluído</span></h3>
+        <p class="d" data-i="a1d">Saber quanto custa antes de criar: orçamento na assinatura antes de qualquer recurso, nomes no padrão CAF, tags com data de expiração, alerta e dashboard em templates ARM e scripts de Cloud Shell que criam e apagam tudo. É a lógica de um orçamento de compras: <em>o limite vem antes do pedido</em>.</p>
+        <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">ARM</span><span class="chip">Azure CLI</span><span class="chip">Cloud Shell</span><span class="chip">Azure Monitor</span><span class="chip">Cost Management</span></div>
+        <div class="acts" data-i="a1a"><button class="b sm g" type="button" data-open="az1">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-01-adf-custos">GitHub</a></div>
+      </div>
+    </article>
+    <article class="pc wide">
+      <div class="m" data-open="az2"><img src="img/az2-pipeline-master-t.webp" alt="Pipeline pl_master no ADF Studio, com as etapas de lote, carga das tabelas ativas, validação dos arquivos e conferência das contagens." width="960" height="540" loading="lazy"></div>
+      <div class="in">
+        <h3 data-i="a2h">02 · Do ERP local ao Data Lake <span class="pill pv">Concluído</span></h3>
+        <p class="d" data-i="a2d">Um SQL Server no meu PC faz o papel do ERP do almoxarifado: materiais, fornecedores, pedidos de compra e movimentos de estoque. O Data Factory chega até ele por um <em>Self-hosted Integration Runtime</em>, sem abrir porta para a internet. Uma tabela de controle diz o que carregar, a raw guarda um arquivo por lote e por dia, a bronze padroniza nomes e tipos, e cada cópia é conferida e registrada num log no Azure SQL.</p>
+        <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Self-hosted IR</span><span class="chip">ADLS Gen2</span><span class="chip">Azure SQL</span><span class="chip">Key Vault</span><span class="chip">SQL Server</span></div>
+        <div class="acts" data-i="a2a"><button class="b sm g" type="button" data-open="az2">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-02-adf-redundancia">GitHub</a></div>
+      </div>
+    </article>
+    <article class="pc wide">
+      <div class="m" data-open="az3"><img src="img/az3-visualizacao-t.webp" alt="Notebook no Azure Databricks com o código em matplotlib e a curva de Pareto do consumo real, que mostra quantos materiais formam a classe A." width="960" height="516" loading="lazy"></div>
+      <div class="in">
+        <h3 data-i="a3h">03 · Notebooks com IA e CI/CD no Databricks <span class="pill pv">Concluído</span></h3>
+        <p class="d" data-i="a3d">Os mesmos arquivos entram no Unity Catalog e viram tabelas Delta bronze, silver e gold que respondem perguntas de MRP: cobertura do ponto de pedido, lead time real por fornecedor, pedidos atrasados e reclassificação ABC. Usei o Databricks Assistant e <em>registrei o que ele acertou e as falhas que ele achou no meu código</em>. Pull request com CI obrigatório e deploy por Asset Bundle, sem token pessoal.</p>
+        <div class="chips"><span class="chip">Azure Databricks</span><span class="chip">Unity Catalog</span><span class="chip">Delta Lake</span><span class="chip">PySpark</span><span class="chip">Databricks Assistant</span><span class="chip">Azure DevOps</span><span class="chip">Asset Bundles</span></div>
+        <div class="acts" data-i="a3a"><button class="b sm g" type="button" data-open="az3">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-03-notebooks-devops">GitHub</a></div>
+      </div>
+    </article>
+    <article class="pc wide">
+      <div class="m" data-open="az4"><img src="img/az4-ci-cd-t.webp" alt="Execução da esteira no Azure Pipelines depois do merge do pull request 5: estágios de CI e CD concluídos com sucesso." width="960" height="540" loading="lazy"></div>
+      <div class="in">
+        <h3 data-i="a4h">04 · Data Factory versionado no Azure DevOps <span class="pill pv">Concluído</span></h3>
+        <p class="d" data-i="a4d">Um Data Factory "legado", publicado direto em produção, foi ligado ao Azure Repos com importação dos recursos e passou a mudar só por pull request. A esteira valida tudo, exporta o template ARM com o pacote oficial da Microsoft e publica no factory de produção por <em>workload identity, sem segredo guardado</em>. É o mesmo controle de mudança que se espera de um cadastro mestre no ERP.</p>
+        <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Azure Repos</span><span class="chip">Azure Pipelines</span><span class="chip">ARM</span><span class="chip">Bicep</span><span class="chip">Workload identity</span></div>
+        <div class="acts" data-i="a4a"><button class="b sm g" type="button" data-open="az4">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-04-adf-devops">GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="certificacoes">
+  <div class="st"><h2 data-i="zs3">Certificações</h2></div>
+  <div class="certs" data-i="certs2"><h3>Certificações Microsoft Azure · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Habilidades certificadas: Azure, Azure Databricks, Microsoft Fabric e Azure Data Factory. Os quatro desafios práticos estão publicados no GitHub.</p><span>Bootcamp · 30/11/2026 · 30 h · código HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="Certificado DIO do módulo Fundamentos do Azure, 7 horas, 29/11/2026" loading="lazy"></a><i>DIO · módulo</i><b>Fundamentos do Azure</b><span>29/11/2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="Certificado DIO do módulo Explorando os Recursos do Azure, 8 horas, 30/11/2026" loading="lazy"></a><i>DIO · módulo</i><b>Explorando os Recursos do Azure</b><span>30/11/2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="Certificado DIO do módulo Dominando o Databricks, 6 horas, 30/11/2026" loading="lazy"></a><i>DIO · módulo</i><b>Dominando o Databricks</b><span>30/11/2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="Certificado DIO do módulo Implementação de Fabric e DevOps, 7 horas, 30/11/2026" loading="lazy"></a><i>DIO · módulo</i><b>Implementação de Fabric e DevOps</b><p>O Fabric ficou no conteúdo do curso: não foi usado nos projetos.</p><span>30/11/2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div></div>
+</section>
+
+<section class="cta" id="contato">
+  <h2 data-i="ctah">Vamos conversar?</h2>
+  <p data-i="ctap">Procuro vagas de analista de dados, BI e desenvolvimento, de preferência ligadas a supply chain.</p>
+  <div class="row"><button class="b g" type="button" id="copy" data-mail="gorc.xpg@gmail.com">Copiar e-mail</button><a class="b" href="https://www.linkedin.com/in/gabriel-cunha-xp/">LinkedIn ↗</a><a class="b" href="https://github.com/gorc-supply">GitHub ↗</a><a class="b" href="curriculo.html" data-i="cv2">Currículo</a></div>
+  <p class="mail">gorc.xpg@gmail.com · Olinda, PE</p>
+</section>
+</main>
+
+<footer><div class="w"><span>gabriel<span style="color:var(--gold)">.cunha</span> · Gabriel Oliveira da Rocha Cunha</span><a href="curriculo.html" data-i="cv3">Currículo →</a></div></footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
+  <div class="mp">
+    <div class="mh"><h3 id="mdt"></h3><button class="b sm" type="button" id="mdx" data-i="close">Fechar</button></div>
+    <div class="mb">
+      <div><figure class="stage" id="stage"><button class="b sm zoom" type="button" id="zoom" hidden data-i="zoom">Ampliar</button></figure><p class="cap" id="cap"></p><div class="tb" id="tb" role="group" aria-label="Telas"></div></div>
+      <div class="mt" id="mt"></div>
+    </div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
+
+<script src="assets/site.js?v=20261130"></script>
+</body>
+</html>
