@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Cunha · Dados e sistemas para supply chain</title>
-<meta name="description" content="Portfólio de Gabriel Cunha: dados, BI e desenvolvimento aplicados a compras, estoque e planejamento, com engenharia de dados na Azure (Data Factory, Databricks e Azure DevOps).">
-<meta name="keywords" content="supply chain, análise de dados, BI, Power BI, SAP IBP, MRP, Python, SQL, Neo4j, Azure, Azure Data Factory, Azure Databricks, Azure DevOps, engenharia de dados">
+<meta name="description" content="Portfólio de Gabriel Cunha: dados, BI e desenvolvimento aplicados a compras, estoque e planejamento, com engenharia de dados (dbt, Databricks, Data Factory e Azure DevOps).">
+<meta name="keywords" content="supply chain, análise de dados, BI, Power BI, SAP IBP, MRP, Python, SQL, Neo4j, dbt, Databricks, lakehouse, Azure, Azure Data Factory, Azure Databricks, Azure DevOps, engenharia de dados">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gabriel Cunha · Dados e sistemas para supply chain">
-<meta property="og:description" content="Projetos por tema: OPME e saúde, planejamento e estoque, análise de dados e BI, engenharia de dados na Azure. Sistemas e painéis com prints, vídeos e código.">
+<meta property="og:description" content="Projetos por tema: análise de dados e BI (com um lakehouse em dbt e Databricks), OPME e saúde, planejamento e estoque, engenharia de dados na Azure. Sistemas e painéis com prints, vídeos e código.">
 <meta property="og:url" content="https://gorc-supply.github.io/">
 <meta property="og:image" content="https://gorc-supply.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130">
+<link rel="stylesheet" href="assets/site.css?v=20261201">
 </head>
 <body>
 
@@ -61,8 +61,18 @@
 </section>
 
 <section class="sec" id="projetos">
-  <div class="st" data-i="st2"><h2>Projetos</h2><p>Quatro sistemas no ar, um painel Power BI e uma série de quatro projetos na Azure, separados por tema.</p></div>
+  <div class="st" data-i="st2"><h2>Projetos</h2><p>Quatro sistemas no ar, um lakehouse com dbt e Databricks, um painel Power BI e uma série de quatro projetos na Azure, separados por tema.</p></div>
   <div class="tm">
+    <article class="hc">
+      <a class="im" href="dados.html" data-pg="dados.html" aria-hidden="true" tabindex="-1"><img src="img/scl-pbi-visao-executiva-t.webp" alt="" loading="lazy"></a>
+      <div class="in">
+        <div class="k" data-i="zk3">1 lakehouse · 1 painel · 1 história · 2 casos de empresa</div>
+        <h3 data-i="zh3">Análise de dados e BI</h3>
+        <p data-i="zd3">Um lakehouse com dbt e Databricks que classifica as 30.490 séries do Walmart para escolher o método de forecast, o painel Power BI dos portos brasileiros, o pipeline de BI do SAP na Musashi e a análise que mostrou que uma melhoria aumentava o consumo.</p>
+        <div class="chips" data-i="zc3"><span class="chip">supply-chain-lakehouse</span><span class="chip">raio-x-portuario</span><span class="chip">SAP → Power BI</span><span class="chip">a melhoria que piorava</span></div>
+        <div class="acts"><a class="b sm g" href="dados.html" data-pg="dados.html" data-i="zv">Ver projetos →</a></div>
+      </div>
+    </article>
     <article class="hc">
       <a class="im" href="opme.html" data-pg="opme.html" aria-hidden="true" tabindex="-1"><img src="img/so-painel-t.webp" alt="" loading="lazy"></a>
       <div class="in">
@@ -81,16 +91,6 @@
         <p data-i="zd2">ABC-XYZ, estoque de segurança e MRP no navegador, um teste A/B de políticas de reposição e um laboratório de previsão de demanda.</p>
         <div class="chips" data-i="zc2"><span class="chip">kit-estoque-mrp</span><span class="chip">teste A/B de reposição</span><span class="chip">laboratório de forecast</span></div>
         <div class="acts"><a class="b sm g" href="planejamento.html" data-pg="planejamento.html" data-i="zv">Ver projetos →</a></div>
-      </div>
-    </article>
-    <article class="hc">
-      <a class="im" href="dados.html" data-pg="dados.html" aria-hidden="true" tabindex="-1"><img src="img/rpp-visao-geral-t.webp" alt="" loading="lazy"></a>
-      <div class="in">
-        <div class="k" data-i="zk3">1 painel · 1 história · 2 casos de empresa</div>
-        <h3 data-i="zh3">Análise de dados e BI</h3>
-        <p data-i="zd3">O painel Power BI dos portos brasileiros, o pipeline de BI do SAP na Musashi e a análise que mostrou que uma melhoria aumentava o consumo.</p>
-        <div class="chips" data-i="zc3"><span class="chip">raio-x-portuario</span><span class="chip">SAP → Power BI</span><span class="chip">a melhoria que piorava</span></div>
-        <div class="acts"><a class="b sm g" href="dados.html" data-pg="dados.html" data-i="zv">Ver projetos →</a></div>
       </div>
     </article>
     <article class="hc">
@@ -163,7 +163,7 @@
 <section class="sec" id="ferramentas">
   <div class="st" data-i="st5"><h2>Ferramentas</h2><p>Tudo aqui aparece em pelo menos um projeto ou rotina de trabalho.</p></div>
   <div class="tools">
-    <div class="tg"><code data-i="tg1">dados</code><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">DuckDB</span><span class="chip">SQL</span><span class="chip">Neo4j</span><span class="chip">Cypher</span><span class="chip">Graph Data Science</span><span class="chip">pandera</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span></div></div>
+    <div class="tg"><code data-i="tg1">dados</code><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">DuckDB</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">Neo4j</span><span class="chip">Cypher</span><span class="chip">Graph Data Science</span><span class="chip">pandera</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span></div></div>
     <div class="tg"><code>bi</code><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Streamlit</span><span class="chip">ECharts</span><span class="chip" data-i="ch1">Excel e VBA</span></div></div>
     <div class="tg"><code>dev</code><div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Playwright</span><span class="chip">Cloudflare</span><span class="chip">Godot</span></div></div>
     <div class="tg"><code>cloud</code><div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Azure Databricks</span><span class="chip">Delta Lake</span><span class="chip">Unity Catalog</span><span class="chip">ADLS Gen2</span><span class="chip">Azure DevOps</span><span class="chip">ARM · Bicep</span></div></div>
@@ -202,6 +202,6 @@
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
-<script src="assets/site.js?v=20261130"></script>
+<script src="assets/site.js?v=20261201"></script>
 </body>
 </html>
