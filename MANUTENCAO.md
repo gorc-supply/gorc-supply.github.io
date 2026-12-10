@@ -27,6 +27,8 @@ Repositório `gorc-supply/raio-x-opme` (Python, uv, Streamlit). Leia `CLAUDE.md`
 Repositório privado `da-adm-fcap/portal-da` (organização do DA, Supabase, Cloudflare). **Sistema em produção, com dados de estudantes e de outra organização.** Regime restrito:
 - Pode: correção de bug evidente, link e texto quebrado, acessibilidade, atualização de dependência com aviso de segurança, documentação.
 - Não pode: mexer em login, regras de acesso, perfis, RLS, SQL, migrations, variáveis de ambiente ou integração com o Supabase. Qualquer achado nessas áreas vira issue descrevendo o risco, sem código.
+- Confira se os workflows `backup.yml`, `teste-restauracao.yml` e `resumo-semanal.yml` estão passando; falha em backup ou restauração vai no topo de "Precisa de você".
+- **Nunca** abra, clone ou leia o repositório `da-adm-fcap/portal-da-backups`: ele guarda cópias do banco, com dados de estudantes.
 - O domínio `daadmfcap.com.br` vence em 20/11/2027. A partir de 20/10/2027, toda rodada avisa disso em "Precisa de você".
 
 ### 5. Supply OPME · https://www.supplyopme.com.br/
