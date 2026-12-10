@@ -30,7 +30,7 @@ Repositório privado `da-adm-fcap/portal-da` (organização do DA, Supabase, Clo
 - O domínio `daadmfcap.com.br` vence em 20/11/2027. A partir de 20/10/2027, toda rodada avisa disso em "Precisa de você".
 
 ### 5. Supply OPME · https://www.supplyopme.com.br/
-Produto comercial do Gabriel (SaaS para distribuidores de OPME), **com dados de clientes**. Repositório privado: descubra qual é procurando, entre os repositórios a que você tiver acesso, o que menciona `supplyopme.com.br`. Se não achar ou não tiver acesso, faça só a checagem externa (página no ar, links, metadados) e peça o acesso em "Precisa de você". Mesmo regime restrito do Portal do DA, e também: não altere preço, promessas comerciais, aviso de privacidade ou qualquer texto jurídico.
+Produto comercial do Gabriel (SaaS para distribuidores de OPME), **com dados de clientes**. Repositório privado `gorc-supply/supply-opme`. Se não tiver acesso, faça só a checagem externa (página no ar, links, metadados) e peça o acesso em "Precisa de você". Mesmo regime restrito do Portal do DA, e também: não altere preço, promessas comerciais, aviso de privacidade ou qualquer texto jurídico.
 
 ## Sinais que o agente deve ler em toda rodada
 
