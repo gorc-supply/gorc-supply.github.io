@@ -1,0 +1,87 @@
+# Checagem de saúde do portfólio: links quebrados + Lighthouse.
+# Roda a cada push no main, toda segunda de manhã e sob demanda.
+# Quando algo falha, abre (ou atualiza) uma issue com o rótulo "site-health",
+# que o agente de manutenção semanal lê e tenta corrigir.
+name: Site health
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 10 * * 1" # segunda, 07:17 em Recife
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-health-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Links quebrados
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar links (internos e externos)
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: lychee-report.md
+          args: >-
+            --no-progress
+            --max-retries 3
+            --retry-wait-time 5
+            --timeout 30
+            --accept 200,206,429
+            --exclude linkedin\.com
+            --exclude fonts\.googleapis\.com
+            --exclude fonts\.gstatic\.com
+            './**/*.html'
+
+      - name: Resumo
+        if: always()
+        run: cat lychee-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Abrir/atualizar issue se houver link quebrado
+        if: steps.lychee.outputs.exit_code != '0' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report-issue.sh "Links quebrados no portfólio" lychee-report.md
+
+      - name: Falhar o job se houver link quebrado
+        if: steps.lychee.outputs.exit_code != '0'
+        run: exit 1
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rodar Lighthouse nas páginas principais
+        id: lhci
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: .github/lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+      - name: Montar resumo de notas
+        id: scores
+        if: always()
+        env:
+          MANIFEST: ${{ steps.lhci.outputs.manifest }}
+          LINKS: ${{ steps.lhci.outputs.links }}
+        run: python3 .github/scripts/lighthouse-summary.py
+
+      - name: Abrir/atualizar issue se alguma nota cair
+        if: steps.scores.outputs.below == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report-issue.sh "Lighthouse abaixo da meta" lighthouse-report.md

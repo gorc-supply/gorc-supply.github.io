@@ -1,0 +1,40 @@
+# Monitor dos sites do Gabriel (lista em .github/sites.json).
+# Visita cada site quatro vezes por dia num navegador de verdade, acorda os
+# apps Streamlit que estiverem dormindo e, se algum site estiver fora do ar ou
+# quebrado, abre (ou atualiza) a issue "Site fora do ar" com o rótulo site-health.
+name: Monitor dos sites
+
+on:
+  schedule:
+    - cron: "41 0,6,12,18 * * *" # 21:41, 03:41, 09:41 e 15:41 em Recife
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+
+      - name: Visitar os sites
+        id: mon
+        run: python .github/scripts/monitor.py
+
+      - name: Abrir/atualizar issue se algum site estiver com problema
+        if: steps.mon.outputs.falhou == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report-issue.sh "Site fora do ar" monitor-report.md
