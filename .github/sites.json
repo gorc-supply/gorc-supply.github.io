@@ -1,0 +1,43 @@
+{
+  "_comment": "Sites monitorados. 'texto' é um trecho que precisa aparecer na página carregada; 'streamlit' marca apps que podem dormir e devem ser acordados.",
+  "sites": [
+    {
+      "nome": "Portfólio",
+      "url": "https://gorc-supply.github.io/",
+      "repo": "gorc-supply/gorc-supply.github.io",
+      "texto": "Gabriel"
+    },
+    {
+      "nome": "Portal do DA",
+      "url": "https://portal.daadmfcap.com.br/",
+      "repo": "da-adm-fcap/portal-da",
+      "texto": "DA"
+    },
+    {
+      "nome": "Kit Estoque MRP",
+      "url": "https://gorc-supply.github.io/kit-estoque-mrp/",
+      "repo": "gorc-supply/kit-estoque-mrp",
+      "texto": "MRP"
+    },
+    {
+      "nome": "Raio-X OPME",
+      "url": "https://raio-x-opme.streamlit.app/",
+      "repo": "gorc-supply/raio-x-opme",
+      "texto": "",
+      "streamlit": true
+    },
+    {
+      "nome": "SupplyGraph OPME",
+      "url": "https://supplygraph-opme.streamlit.app/",
+      "repo": "gorc-supply/supplygraph-opme",
+      "texto": "",
+      "streamlit": true
+    },
+    {
+      "nome": "Supply OPME",
+      "url": "https://www.supplyopme.com.br/",
+      "repo": "gorc-supply/supply-opme",
+      "texto": "OPME"
+    }
+  ]
+}
