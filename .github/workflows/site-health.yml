@@ -1,5 +1,7 @@
 # Checagem de saúde do portfólio: links quebrados + Lighthouse.
 # Roda a cada push no main, toda segunda de manhã e sob demanda.
+# Os apps Streamlit ficam fora daqui (respondem com redirecionamento 303);
+# quem vigia eles é o workflow "Monitor dos sites".
 # Quando algo falha, abre (ou atualiza) uma issue com o rótulo "site-health",
 # que o agente de manutenção semanal lê e tenta corrigir.
 name: Site health
@@ -42,6 +44,7 @@ jobs:
             --exclude linkedin\.com
             --exclude fonts\.googleapis\.com
             --exclude fonts\.gstatic\.com
+            --exclude streamlit\.app
             './**/*.html'
 
       - name: Resumo
