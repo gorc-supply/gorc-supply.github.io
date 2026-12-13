@@ -70,3 +70,17 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;font
 .more a:hover{border-color:var(--line2)}
 @media (max-width:560px){body{font-size:16px}header{padding-top:40px}.tile b{font-size:24px}figure{padding:14px 12px 10px}}
 @media (forced-colors:active){.chart rect,.chart circle{forced-color-adjust:none}}
+
+:root{--ease:cubic-bezier(.77,0,.18,1)}
+/* transição entre páginas: a nova sobe como uma folha (Chrome/Edge/Safari recentes) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .7s var(--ease) both}
+::view-transition-new(root){animation:vtIn .7s var(--ease) both}
+html:active-view-transition-type(back)::view-transition-old(root){animation:vtDown .7s var(--ease) both;z-index:2}
+html:active-view-transition-type(back)::view-transition-new(root){animation:vtUnder .7s var(--ease) both;z-index:1}
+@keyframes vtOut{to{transform:scale(.93);opacity:.3;filter:brightness(.5)}}
+@keyframes vtIn{from{transform:translateY(100%)}}
+@keyframes vtDown{to{transform:translateY(100%)}}
+@keyframes vtUnder{from{transform:scale(.93);opacity:.3;filter:brightness(.5)}}
+
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

@@ -209,3 +209,12 @@
 
   window.Story = { vbars, hbars, lines, ranges };
 })();
+
+(()=>{
+/* transição entre páginas: voltar desce a folha */
+const depth=u=>{try{const p=new URL(u,location.href).pathname;return /\/stories\//.test(p)?2:/\/(opme|dados|planejamento|azure|outros)\.html$/.test(p)?1:0;}catch(e){return 0;}};
+addEventListener('pagereveal',e=>{
+  if(!e.viewTransition)return;
+  try{const a=navigation.activation;if(a&&a.from&&depth(a.entry.url)<depth(a.from.url))e.viewTransition.types.add('back');}catch(_){}
+});
+})();

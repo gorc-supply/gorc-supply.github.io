@@ -289,3 +289,123 @@ nav.tabs{position:static;z-index:auto;background:none;backdrop-filter:none;borde
 .certs .cg span a:hover{color:var(--gold)}
 @media(max-width:900px){.tm .hc.wd{display:flex}.tm .hc.wd .im{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.certs .cg.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.certs .cg.c4{grid-template-columns:minmax(0,1fr)}}
+
+/* ============================================================
+   V6 · movimento e tipografia (referência: ugocompany.com.br),
+   mantendo a paleta: preto, cinzas frios, dourado; Onest + JetBrains Mono.
+   ============================================================ */
+:root{--ease:cubic-bezier(.77,0,.18,1);--soft-ease:cubic-bezier(.2,.8,.2,1)}
+
+/* títulos de seção: numerados, grandes e apertados, com a última palavra em dourado */
+main{counter-reset:sec}
+main>.sec{counter-increment:sec}
+.st{text-align:left;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:10px 56px;align-items:end}
+.st::before{content:counter(sec,decimal-leading-zero) " ——";grid-column:1/-1;font:500 12px var(--mono);letter-spacing:.16em;color:var(--gold)}
+.st h2{font-size:clamp(34px,5.4vw,66px);font-weight:700;letter-spacing:-.05em;line-height:.98}
+.st p{margin:0 0 6px;font-size:16px;line-height:1.55;color:var(--mute);max-width:44ch;justify-self:end}
+.st h2 em,.hero h1 em,.ph h1 em,.cta h2 em{background:linear-gradient(95deg,var(--gold2) 0%,var(--gold) 55%,#a8844f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}.st p{justify-self:start}}
+
+.hero h1{font-size:clamp(38px,4.7vw,60px);font-weight:700;letter-spacing:-.05em;line-height:.98}
+.hero h1 em:has(.wd){background:none;color:var(--gold)}
+.hero h1 em .wd>span{background:linear-gradient(95deg,var(--gold2) 0%,var(--gold) 60%,#a8844f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph h1{font-size:clamp(36px,5.4vw,60px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.cta h2{font-size:clamp(36px,5.6vw,68px)!important;font-weight:700!important;letter-spacing:-.05em!important;line-height:1!important}
+
+/* palavras que sobem por baixo de uma máscara (só na primeira carga) */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.wd>span{display:inline-block}
+.intro .wd>span{transform:translateY(108%);animation:wdUp .9s var(--soft-ease) forwards;animation-delay:calc(var(--k)*70ms + 120ms)}
+@keyframes wdUp{to{transform:none}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s var(--soft-ease) var(--d,0s),transform .75s var(--soft-ease) var(--d,0s)}
+.rv.vis{opacity:1;transform:none}
+
+/* problemas resolvidos */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.pain{display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;border:1px solid var(--line);border-radius:18px;background:var(--s1);transition:transform .35s var(--soft-ease),border-color .35s,box-shadow .35s,opacity .75s var(--soft-ease) var(--d,0s)}
+.pain q{quotes:"“" "”";font-size:19px;font-weight:600;line-height:1.22;letter-spacing:-.025em;color:#fff}
+.pain span{color:var(--mute);font-size:14px;line-height:1.5}
+.pain b{margin-top:auto;padding-top:6px;font:500 13px var(--mono);color:var(--gold);transition:transform .3s}
+.pain:hover{transform:translateY(-5px);border-color:rgba(201,169,110,.55);box-shadow:0 28px 60px -34px rgba(201,169,110,.45)}
+.pain:hover b{transform:translateX(4px)}
+.pain.rv{transform:translateY(26px)}.pain.rv.vis{transform:none}.pain.rv.vis:hover{transform:translateY(-5px)}
+@media(max-width:980px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pains{grid-template-columns:minmax(0,1fr)}}
+
+/* projetos: carrossel de pílulas */
+.tm.cf{display:block}
+.cf-stage{position:relative;left:50%;width:min(1320px,100vw - 24px);transform:translateX(-50%);margin-top:34px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cf-item{position:absolute;top:0;overflow:hidden;border-radius:999px;background:var(--c);
+  transition:left .75s var(--ease),width .75s var(--ease),height .75s var(--ease),top .75s var(--ease),border-radius .75s var(--ease),opacity .5s,box-shadow .5s}
+.cf-item.is-center{border-radius:24px;background:var(--s1);box-shadow:0 0 0 1px var(--line2),0 44px 90px -46px rgba(201,169,110,.45)}
+.cf-item.off{opacity:0;pointer-events:none}
+.cf-pill{position:absolute;inset:0;width:100%;border:0;padding:0;margin:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 45%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 65%),var(--c);color:#15120c;transition:opacity .45s}
+.cf-pill span{font:700 11px var(--mono);letter-spacing:.06em;transition:opacity .3s}
+.cf-pill i{width:8px;height:8px;border-radius:50%;background:#15120c;opacity:.75;transition:opacity .3s}
+.cf-item.slim .cf-pill span,.cf-item.slim .cf-pill i{opacity:0}
+.cf-item.is-center .cf-pill{opacity:0;pointer-events:none}
+.cf-item:not(.is-center):hover{filter:brightness(1.12)}
+.cf-item>.hc{position:absolute;top:0;left:50%;width:var(--cw);height:100%;transform:translateX(-50%);opacity:0;transition:opacity .35s;border:0;border-radius:24px;background:var(--s1)}
+.cf-item.is-center>.hc{opacity:1;transition:opacity .5s .32s}
+.cf-item>.hc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold2),var(--c));z-index:2}
+.cf .hc,.cf .hc.wd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.cf .hc .im{position:relative;aspect-ratio:auto;height:100%;min-height:0;border:0;border-right:1px solid var(--line);padding:40px 0 0 24px;background:radial-gradient(90% 70% at 30% 0,rgba(201,169,110,.16),transparent 70%),#050607}
+.cf .hc .im::before{content:"";position:absolute;left:24px;right:0;top:22px;height:18px;border:1px solid var(--line2);border-bottom:0;border-radius:10px 0 0 0;background:#0d0f12}
+.cf .hc .im::after{content:"";position:absolute;left:36px;top:28px;width:40px;height:7px;background:radial-gradient(circle,#3e444d 3px,transparent 3.6px) 0 0/13px 7px repeat-x}
+.cf .hc .im img,.cf .hc .im .th{position:relative;height:100%;width:100%;object-fit:cover;object-position:left top;border:1px solid var(--line2);border-top:0;border-right:0;border-radius:0}
+.cf .hc .in{padding:34px 30px 30px;gap:12px;align-content:center}
+.cf .hc h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.cf .hc p{font-size:15px;line-height:1.55}
+.cf .hc .acts .b{min-height:42px;padding:0 18px;border-radius:999px}
+.cf-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px}
+.cf-prev,.cf-next{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--s2);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.cf-prev:hover,.cf-next:hover{background:var(--gold);border-color:var(--gold);color:#15120c}
+.cf-info{min-width:220px;text-align:center}
+.cf-count{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.cf-name{display:block;font-weight:600;font-size:15px;margin-top:2px}
+.cf-dots{display:flex;justify-content:center;gap:0;margin-top:4px}
+/* alvo de toque de 24px (Lighthouse/WCAG 2.5.8); o ponto visível é o ::before */
+.cf-dots button{position:relative;min-width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.cf-dots button::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:4px;background:var(--line2);transform:translate(-50%,-50%);transition:width .3s var(--soft-ease),background .3s}
+.cf-dots button[aria-current=true]{min-width:32px}
+.cf-dots button[aria-current=true]::before{width:24px;background:var(--gold)}
+@media(max-width:720px){
+  .cf .hc,.cf .hc.wd{display:flex;flex-direction:column}
+  .cf .hc .im{height:auto;aspect-ratio:16/10;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:30px 0 0 16px}
+  .cf .hc .im::before{left:16px;top:14px;height:16px}
+  .cf .hc .im::after{left:26px;top:19px}
+  .cf .hc .in{padding:20px 18px 20px;align-content:start}
+  .cf-info{min-width:0;flex:1}
+}
+
+/* modal em folha que sobe de baixo */
+.md{display:block;visibility:hidden;background:rgba(0,0,0,0);backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s,visibility 0s linear .65s}
+.md.on{visibility:visible;background:rgba(0,0,0,.84);backdrop-filter:blur(6px);transition:background .5s,backdrop-filter .5s,visibility 0s}
+.md .mp{position:relative;transform:translateY(105vh);transition:transform .65s var(--ease);box-shadow:0 -24px 70px -24px rgba(0,0,0,.8)}
+.md.on .mp{transform:none}
+.mp::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+
+/* certificado SAP em destaque */
+.certs .cb.sap{border-color:rgba(201,169,110,.7);background:radial-gradient(circle at 92% 0,rgba(201,169,110,.22),transparent 55%),var(--s1)}
+.certs .cb.sap i{color:#4ea4ff}
+
+/* transição entre páginas: a nova sobe como uma folha (Chrome/Edge/Safari recentes) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .7s var(--ease) both}
+::view-transition-new(root){animation:vtIn .7s var(--ease) both}
+html:active-view-transition-type(back)::view-transition-old(root){animation:vtDown .7s var(--ease) both;z-index:2}
+html:active-view-transition-type(back)::view-transition-new(root){animation:vtUnder .7s var(--ease) both;z-index:1}
+@keyframes vtOut{to{transform:scale(.93);opacity:.3;filter:brightness(.5)}}
+@keyframes vtIn{from{transform:translateY(100%)}}
+@keyframes vtDown{to{transform:translateY(100%)}}
+@keyframes vtUnder{from{transform:scale(.93);opacity:.3;filter:brightness(.5)}}
+
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .intro .wd>span{animation:none;transform:none}
+  .cf-item,.cf-item>.hc,.md,.md .mp{transition:none}
+}

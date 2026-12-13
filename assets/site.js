@@ -4,6 +4,12 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
+ st0:'<h2>Problems I have already solved</h2><p>Start with what is holding the operation back today. I lived each of these from the inside and solved it with data.</p>',
+ pn1:'<q>The weekly procurement report took 4 hours.</q><span>Dashboards on SAP S/4HANA data at Musashi: down to 1 hour a week.</span><b>Data analysis &amp; BI →</b>',
+ pn2:'<q>The ERP file arrives with errors and nobody knows which row.</q><span>A robot with 86 quality rules caught 90 of 90 planted errors in 15 seconds.</span><b>Applied AI →</b>',
+ pn3:'<q>Which forecasting method for each of thousands of items?</q><span>A dbt and Databricks lakehouse classifies Walmart\'s 30,490 series before forecasting.</span><b>supply-chain-lakehouse →</b>',
+ pn4:'<q>A process improvement was increasing consumption.</q><span>An electrode-consumption tracker at Benteler showed the opposite effect and pointed to the root cause.</span><b>The fix that made it worse →</b>',
+ certs3:'<h3>SAP certification</h3><div class="cb sap"><div class="ch"><i>SAP · official certification</i><span class="sp">100% score</span></div><b>SAP Certified – SAP Integrated Business Planning</b><p>The tool I use at EY for demand and supply planning, now with official SAP certification.</p><span>Hands-on exam C_IBP_2608 · Dec 10, 2026</span></div><a class="cl" href="https://www.linkedin.com/in/gabriel-cunha-xp/details/certifications/">See on LinkedIn ↗</a>',
  title:'Gabriel Cunha · Data and systems for supply chain',
  bar:'Open to <b>data, BI and software</b> roles, remote or in Recife, Brazil.<a href="#contato">Get in touch →</a>',
  n1:'How I work',n2:'Projects',n3:'Experience',n4:'Tools',cv:'Résumé',cv2:'Résumé',cv3:'Résumé →',
@@ -30,7 +36,7 @@ en:{
  from:`<span class="fr"><b>Gabriel Cunha</b><span class="fl">now at</span>${EY}</span><span class="fr"><span class="fl">before</span>${MU}${BE}${HU}</span>`,
  lead:'I spent years inside warehouses, purchasing and controlling before I started coding. Today I work with SAP IBP and demand planning, and in my spare time I turn what I saw on the shop floor into systems that actually run.',
  seeproj:'See projects',
- stat:'<span><b>4</b> live systems</span><span><b>6</b> open data sources</span><span><b>3+</b> years in supply chain</span><span><b>880h+</b> of data training</span>',
+ stat:'<span><b>4</b> live systems</span><span><b>6</b> open data sources</span><span><b>3+</b> years in supply chain</span><span><b>880h+</b> of data training</span><span><b>SAP IBP</b> certified</span>',
  st1:'<h2>How I work</h2><p>Same path every time, from the ERP to the decision.</p>',
  r1:'<code>/extract</code><p>I pull data from SAP, spreadsheets and public APIs, with no manual copy and paste.</p><span>VBA · SAP GUI Scripting · Python</span>',
  r2:'<code>/validate</code><p>Nothing reaches the model without passing quality rules, and every error comes back with the row and the reason.</p><span>pandera · pytest · SQL</span>',
@@ -77,7 +83,7 @@ en:{
  v5:'<h3>Teaching-assistant study guides built by <em>Python pipelines</em></h3><p>FIFO, LIFO, weighted average cost, economic order quantity and stock cards, with ReportLab, WeasyPrint and Playwright.</p><span class="pill pv">Done</span>',
  v6:'<h3>How a spreadsheet showed that an improvement was <em>increasing the consumption</em> of welding electrodes</h3><p>In Benteler\'s controlling team, the data showed the opposite of the expected effect and the problem was fixed at the source.</p><span class="pill pv">Real case</span>',
  st4:'<h2>Experience</h2><p>Each place gave me one part of the chain: orders, purchasing, cost, inventory and planning.</p>',
- b1:'<h3>EY <small>Supply &amp; Operations Trainee</small><span>Aug 2026 – present</span></h3><p>Supply Chain &amp; Operations consulting with <em>SAP IBP</em>, in demand and supply planning routines.</p>',
+ b1:'<h3>EY <small>Supply &amp; Operations Trainee</small><span>Aug 2026 – present</span></h3><p>Supply Chain &amp; Operations consulting with <em>SAP IBP</em>, in demand and supply planning routines. Officially SAP certified in SAP IBP since Dec 2026.</p>',
  b2:'<h3>Musashi do Brasil <small>Procurement Intern</small><span>2025 – 2026</span></h3><p>Took part in rolling out <em>inventory MRP in SAP S/4HANA</em>, with better accuracy and fewer zero-stock materials, and cut the weekly procurement report from 4 hours to 1.</p>',
  b3:'<h3>Benteler Sistemas Automotivos <small>Controlling Intern</small><span>2024 – 2025</span></h3><p>Forecast, budget and gross margin, automated sales data consolidation, and the analysis that exposed a false improvement in electrode consumption.</p>',
  b4:'<h3>Hospital Universitário Oswaldo Cruz <small>Purchasing Intern</small><span>2023 – 2024</span></h3><p>Quotes and supplier comparisons for hospital supplies, weighing cost and quality.</p>',
@@ -138,6 +144,12 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
+ st0:'<h2>Problemas que ya resolví</h2><p>Empiece por lo que traba la operación hoy. Viví cada uno desde adentro y lo resolví con datos.</p>',
+ pn1:'<q>El informe semanal de compras tomaba 4 horas.</q><span>Paneles con datos de SAP S/4HANA en Musashi: bajó a 1 hora por semana.</span><b>Análisis de datos y BI →</b>',
+ pn2:'<q>El archivo del ERP llega con errores y nadie sabe en qué fila.</q><span>Un robot con 86 reglas de calidad encontró 90 de 90 errores plantados en 15 segundos.</span><b>IA aplicada →</b>',
+ pn3:'<q>¿Qué método de pronóstico usar en cada uno de miles de ítems?</q><span>Un lakehouse en dbt y Databricks clasifica las 30.490 series de Walmart antes de pronosticar.</span><b>supply-chain-lakehouse →</b>',
+ pn4:'<q>Una mejora en el proceso estaba aumentando el consumo.</q><span>La planilla de consumo de electrodos en Benteler mostró el efecto contrario y permitió atacar la causa.</span><b>La mejora que empeoraba →</b>',
+ certs3:'<h3>Certificación SAP</h3><div class="cb sap"><div class="ch"><i>SAP · certificación oficial</i><span class="sp">100% de aciertos</span></div><b>SAP Certified – SAP Integrated Business Planning</b><p>La herramienta que uso en EY en la planificación de demanda y suministro, ahora con certificación oficial de SAP.</p><span>Examen práctico C_IBP_2608 · 10/12/2026</span></div><a class="cl" href="https://www.linkedin.com/in/gabriel-cunha-xp/details/certifications/">Ver en LinkedIn ↗</a>',
  title:'Gabriel Cunha · Datos y sistemas para supply chain',
  bar:'Disponible para vacantes de <b>datos, BI y desarrollo</b>, remotas o en Recife, Brasil.<a href="#contato">Hablemos →</a>',
  n1:'Cómo trabajo',n2:'Proyectos',n3:'Trayectoria',n4:'Herramientas',cv:'CV (EN)',cv2:'CV (EN)',cv3:'CV (EN) →',
@@ -164,7 +176,7 @@ es:{
  from:`<span class="fr"><b>Gabriel Cunha</b><span class="fl">hoy en</span>${EY}</span><span class="fr"><span class="fl">antes</span>${MU}${BE}${HU}</span>`,
  lead:'Pasé años dentro de almacenes, compras y controlling antes de empezar a programar. Hoy trabajo con SAP IBP y planificación de la demanda, y en mi tiempo libre convierto lo que vi en la planta en sistemas que funcionan de verdad.',
  seeproj:'Ver proyectos',
- stat:'<span><b>4</b> sistemas en línea</span><span><b>6</b> fuentes de datos abiertos</span><span><b>3+</b> años en supply chain</span><span><b>880h+</b> de formación en datos</span>',
+ stat:'<span><b>4</b> sistemas en línea</span><span><b>6</b> fuentes de datos abiertos</span><span><b>3+</b> años en supply chain</span><span><b>880h+</b> de formación en datos</span><span><b>SAP IBP</b> certificado</span>',
  st1:'<h2>Cómo trabajo</h2><p>El camino es siempre el mismo, del ERP a la decisión.</p>',
  r1:'<code>/extraer</code><p>Saco los datos de SAP, de hojas de cálculo y de APIs públicas, sin copiar y pegar a mano.</p><span>VBA · SAP GUI Scripting · Python</span>',
  r2:'<code>/validar</code><p>Nada entra al modelo sin pasar por reglas de calidad, y cada error vuelve con la fila y el motivo.</p><span>pandera · pytest · SQL</span>',
@@ -211,7 +223,7 @@ es:{
  v5:'<h3>Apuntes de la monitoría armados con <em>pipelines en Python</em></h3><p>PEPS, UEPS, costo promedio, lote económico y fichas kardex, con ReportLab, WeasyPrint y Playwright.</p><span class="pill pv">Concluido</span>',
  v6:'<h3>Cómo una hoja de cálculo mostró que una mejora <em>aumentaba el consumo</em> de electrodos</h3><p>En el controlling de Benteler, los datos mostraron el efecto contrario al esperado y el problema se corrigió en el origen.</p><span class="pill pv">Caso real</span>',
  st4:'<h2>Trayectoria</h2><p>Cada lugar me dejó una parte de la cadena: pedidos, compras, costos, inventario y planificación.</p>',
- b1:'<h3>EY <small>Trainee de Supply &amp; Operations</small><span>ago/2026 – hoy</span></h3><p>Consultoría en Supply Chain &amp; Operations con <em>SAP IBP</em>, en las rutinas de planificación de demanda y suministro.</p>',
+ b1:'<h3>EY <small>Trainee de Supply &amp; Operations</small><span>ago/2026 – hoy</span></h3><p>Consultoría en Supply Chain &amp; Operations con <em>SAP IBP</em>, en las rutinas de planificación de demanda y suministro. Certificado oficial de SAP en SAP IBP desde dic/2026.</p>',
  b2:'<h3>Musashi do Brasil <small>Pasante de Suministros</small><span>2025 – 2026</span></h3><p>Participé en la implantación del <em>MRP de inventarios en SAP S/4HANA</em>, con más precisión y menos materiales en cero, y bajé el informe semanal de suministros de 4 horas a 1.</p>',
  b3:'<h3>Benteler Sistemas Automotivos <small>Pasante de Controlling</small><span>2024 – 2025</span></h3><p>Forecast, presupuesto y margen bruto, automatización de la consolidación de ventas y el análisis que desmontó una falsa mejora en el consumo de electrodos.</p>',
  b4:'<h3>Hospital Universitário Oswaldo Cruz <small>Pasante de Compras</small><span>2023 – 2024</span></h3><p>Cotizaciones y comparativos de proveedores de materiales hospitalarios, sopesando costo y calidad.</p>',
@@ -459,6 +471,7 @@ const setLang=l=>{
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelector('.lang').setAttribute('aria-label',U[l].group);
   if(cur)fill(cur,true);
+  if(window.fx)window.fx();
   try{localStorage.setItem('lang',l);}catch(e){}
 };
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
@@ -471,3 +484,168 @@ try{
 }catch(e){}
 if(start!=='pt')setLang(start);
 }
+
+/* ============================================================
+   V6 · movimento: títulos com palavra dourada, palavras que sobem,
+   revelar ao rolar, contador nos números, carrossel de pílulas
+   e transição entre páginas. Tudo respeita prefers-reduced-motion.
+   ============================================================ */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const first={done:false};
+
+/* última palavra do título em dourado */
+const accent=el=>{
+  if(!el||el.querySelector('em'))return;
+  const tn=[...el.childNodes].reverse().find(n=>n.nodeType===3&&n.textContent.trim());
+  if(!tn)return;
+  const m=tn.textContent.match(/^([\s\S]*?)(\S+)(\s*)$/); if(!m)return;
+  const em=document.createElement('em'); em.textContent=m[2];
+  tn.textContent=m[1]; tn.after(em); if(m[3])em.after(m[3]);
+};
+/* quebra em palavras com máscara para a animação de entrada */
+const split=el=>{
+  if(!el||el.dataset.split)return;
+  let k=0;
+  const walk=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.append(part);return;}
+          const w=document.createElement('span');w.className='wd';
+          const i=document.createElement('span');i.textContent=part;i.style.setProperty('--k',k++);
+          w.append(i);frag.append(w);
+        });
+        n.replaceWith(frag);
+      }else if(n.nodeType===1)walk(n);
+    });
+  };
+  walk(el); el.dataset.split='1';
+};
+
+/* contador nos números do hero */
+const countUp=root=>{
+  if(RM||!root)return;
+  root.querySelectorAll('b').forEach(b=>{
+    const m=b.textContent.match(/^(\d+)(.*)$/); if(!m)return;
+    const end=+m[1],suf=m[2],t0=performance.now(),dur=1100+end*0.6;
+    const step=t=>{const p=Math.min(1,(t-t0)/Math.min(dur,1800));b.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+};
+
+/* revelar ao rolar */
+/* a margem de cima enorme faz contar como "visto" tudo o que já passou acima da tela,
+   inclusive quando a página salta para uma âncora ou muda de altura depois da carga */
+const io=RM?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{rootMargin:'100000px 0px -8% 0px'});
+/* posições lidas por um IntersectionObserver de uma só vez: ele entrega as caixas
+   depois do layout normal da página, sem getBoundingClientRect (sem reflow forçado) */
+const once=(els,fn)=>{if(!els.length)return;const o=new IntersectionObserver(es=>{o.disconnect();fn(es);});els.forEach(el=>o.observe(el));};
+const reveal=()=>{
+  if(!io)return;
+  const els=[...document.querySelectorAll('main .st,.pain,.rows .r,.hs .hc,.tl .node,.tools .tg,.certs,.edu>div,.pg>*,.ai>*,.vg>*,.cf-nav,.ph .w>*,.cta>*')]
+    .filter(el=>!el.classList.contains('rv')&&!el.closest('.md'));
+  const idx=new Map(els.map((el,i)=>[el,i]));
+  once(els,es=>es.forEach(e=>{
+    const r=e.boundingClientRect,el=e.target;
+    if(r.top<innerHeight&&r.bottom>0)return; // já visível na carga: sem animação
+    if(r.bottom<=0)return;                    // carregou já rolada (âncora): o que ficou acima fica visível
+    el.classList.add('rv'); el.style.setProperty('--d',(idx.get(el)%4)*80+'ms'); io.observe(el);
+  }));
+};
+
+/* carrossel de pílulas nos projetos */
+const COLORS=['#c9a96e','#8a6a3c','#e0c48f','#5e4729','#a8844f','#d9b77f'];
+let cf=null;
+const buildCF=()=>{
+  const tm=document.querySelector('#projetos .tm');
+  if(!tm||tm.classList.contains('cf'))return;
+  const arts=[...tm.children].filter(n=>n.matches('article.hc'));
+  if(arts.length<3)return;
+  tm.classList.add('cf');
+  const stage=document.createElement('div');stage.className='cf-stage';
+  const items=arts.map((a,i)=>{
+    const it=document.createElement('div');it.className='cf-item';it.style.setProperty('--c',COLORS[i%COLORS.length]);
+    const pill=document.createElement('button');pill.type='button';pill.className='cf-pill';
+    pill.innerHTML=`<i></i><span>${String(i+1).padStart(2,'0')}</span>`;
+    it.append(pill,a);stage.append(it);
+    pill.addEventListener('click',()=>go(i));
+    return it;
+  });
+  const nav=document.createElement('div');
+  nav.innerHTML=`<div class="cf-nav"><button type="button" class="cf-prev" aria-label="‹">‹</button><div class="cf-info" aria-live="polite"><span class="cf-count"></span><span class="cf-name"></span></div><button type="button" class="cf-next" aria-label="›">›</button></div><div class="cf-dots"></div>`;
+  tm.append(stage,...nav.children);
+  const dots=tm.querySelector('.cf-dots');
+  items.forEach((_,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label',String(i+1));d.addEventListener('click',()=>go(i));dots.append(d);});
+  let cur=0;
+  const n=items.length;
+  const rel=i=>{let r=(i-cur)%n;if(r>n/2)r-=n;if(r<-n/2)r+=n;return r;};
+  const layout=()=>{
+    const W=stage.clientWidth; if(!W)return;
+    const mob=W<720;
+    const slots=mob?[[14,.8],[0,.6]]:W<1100?[[50,.86],[30,.68]]:[[60,.86],[38,.7]];
+    const gap=mob?8:14;
+    let side=0; slots.forEach(([w])=>{if(w)side+=w+gap;});
+    const cw=Math.min(mob?W:980,W-2*side);
+    stage.style.setProperty('--cw',cw+'px');
+    let H=0;
+    /* escreve tudo, mede tudo de uma vez, depois desfaz (um só reflow) */
+    arts.forEach(a=>{a.style.height='auto';a.style.width=cw+'px';});
+    arts.forEach(a=>{H=Math.max(H,a.offsetHeight);});
+    arts.forEach(a=>{a.style.height='';});
+    H=Math.max(H,mob?0:440); stage.style.height=H+'px';
+    const cl=(W-cw)/2;
+    items.forEach((it,i)=>{
+      const r=rel(i),a=Math.abs(r);
+      it.classList.toggle('is-center',r===0);
+      it.classList.toggle('slim',a>=2||mob);
+      if(r===0){Object.assign(it.style,{left:cl+'px',width:cw+'px',height:H+'px',top:'0px'});it.classList.remove('off');arts[i].inert=false;return;}
+      arts[i].inert=true;
+      const s=slots[a-1];
+      if(!s||!s[0]){it.classList.add('off');const w=6,h=H*.5;Object.assign(it.style,{left:(r<0?0:W-w)+'px',width:w+'px',height:h+'px',top:(H-h)/2+'px'});return;}
+      it.classList.remove('off');
+      let off=0;for(let k=0;k<a-1;k++)off+=slots[k][0]+gap;
+      const w=s[0],h=H*s[1];
+      const left=r>0?cl+cw+gap+off:cl-gap-off-w;
+      Object.assign(it.style,{left:left+'px',width:w+'px',height:h+'px',top:(H-h)/2+'px'});
+    });
+    tm.querySelector('.cf-count').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
+    tm.querySelector('.cf-name').textContent=(arts[cur].querySelector('h3')||{}).textContent||'';
+    [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+    items.forEach((it,i)=>it.querySelector('.cf-pill').setAttribute('aria-label',(arts[i].querySelector('h3')||{}).textContent||''));
+  };
+  const go=i=>{cur=(i+n)%n;layout();};
+  tm.querySelector('.cf-prev').addEventListener('click',()=>go(cur-1));
+  tm.querySelector('.cf-next').addEventListener('click',()=>go(cur+1));
+  tm.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1);});
+  let x0=null;
+  stage.addEventListener('pointerdown',e=>{x0=e.clientX;});
+  stage.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1));});
+  /* a primeira montagem vem do próprio ResizeObserver, que dispara logo antes da primeira pintura */
+  new ResizeObserver(()=>layout()).observe(stage);
+  cf={layout};
+};
+
+/* roda na carga e depois de cada troca de idioma */
+window.fx=()=>{
+  document.querySelectorAll('main .st h2,.ph h1,.cta h2').forEach(accent);
+  const h1=document.querySelector('.hero h1');
+  if(h1){accent(h1);split(h1);}
+  if(first.done){if(cf)cf.layout();return;} // troca de idioma: o texto muda a altura dos cards
+  first.done=true;
+  if(!RM&&h1)document.documentElement.classList.add('intro');
+  countUp(document.querySelector('.stat'));
+};
+buildCF();
+window.fx();
+reveal();
+
+/* transição entre páginas: voltar desce a folha */
+const depth=u=>{try{const p=new URL(u,location.href).pathname;return /\/stories\//.test(p)?2:/\/(opme|dados|planejamento|azure|outros)\.html$/.test(p)?1:0;}catch(e){return 0;}};
+addEventListener('pagereveal',e=>{
+  if(!e.viewTransition)return;
+  try{const a=navigation.activation;if(a&&a.from&&depth(a.entry.url)<depth(a.from.url))e.viewTransition.types.add('back');}catch(_){}
+});
+})();
