@@ -4,6 +4,22 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
+ st9:'<h2>Who is behind it</h2><p>Hover over or tap each strip: me, and the projects already live, on video.</p>',
+ g0d:'I worked in warehousing, purchasing and controlling before I started coding. Today I plan demand and supply with SAP IBP, SAP certified, and turn what I saw in operations into working systems.',
+ g0a:'Get in touch',
+ gpa:'See project',
+ g1r:'Supply chain SaaS · live',
+ g1d:'The supply chain department of a medical-device distributor as a service: forecasting, purchasing, lots, ANVISA and a read-only AI assistant.',
+ g2r:'Data quality · private',
+ g2d:'Checks the client\'s ERP file against 86 rules before loading. It caught 90 of 90 planted errors in 15 seconds.',
+ g3r:'Open data · Streamlit',
+ g3d:'What Brazil\'s public sector pays for implants, from 6 open sources, with confidence intervals and a monthly refresh.',
+ g4r:'Power BI · ANTAQ',
+ g4d:'Five years of berthings at Brazilian ports, focused on Suape, with totals checked against ANTAQ\'s official figures.',
+ g5r:'dbt · Databricks · Power BI',
+ g5d:'Classifies Walmart\'s 30,490 series to pick the right forecasting method for each one.',
+ g6r:'Free web app',
+ g6d:'ABC-XYZ, safety stock, reorder point and MRP with BOM explosion, all in the browser.',
  st0:'<h2>Problems I have already solved</h2><p>Start with what is holding the operation back today. I lived each of these from the inside and solved it with data.</p>',
  pn1:'<q>The weekly procurement report took 4 hours.</q><span>Dashboards on SAP S/4HANA data at Musashi: down to 1 hour a week.</span><b>Data analysis &amp; BI →</b>',
  pn2:'<q>The ERP file arrives with errors and nobody knows which row.</q><span>A robot with 86 quality rules caught 90 of 90 planted errors in 15 seconds.</span><b>Applied AI →</b>',
@@ -144,6 +160,22 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
+ st9:'<h2>Quién está detrás</h2><p>Pase el mouse o toque cada franja: yo y los proyectos que ya están en línea, en video.</p>',
+ g0d:'Pasé por almacén, compras y control de gestión antes de programar. Hoy planifico demanda y suministro con SAP IBP, certificado por SAP, y convierto lo que vi en la operación en sistemas.',
+ g0a:'Hablar conmigo',
+ gpa:'Ver proyecto',
+ g1r:'SaaS de supply chain · en línea',
+ g1d:'El departamento de supply chain de una distribuidora de OPME como servicio: pronóstico, compras, lotes, ANVISA y un asistente de IA que solo lee.',
+ g2r:'Calidad de datos · privado',
+ g2d:'Revisa el archivo del ERP del cliente con 86 reglas antes de la carga. Encontró 90 de 90 errores plantados en 15 segundos.',
+ g3r:'Datos abiertos · Streamlit',
+ g3d:'Cuánto paga el sector público por implantes, cruzando 6 fuentes abiertas, con intervalos de confianza y actualización mensual.',
+ g4r:'Power BI · ANTAQ',
+ g4d:'Cinco años de atraques en los puertos de Brasil, con foco en Suape, y totales verificados con los oficiales de ANTAQ.',
+ g5r:'dbt · Databricks · Power BI',
+ g5d:'Clasifica las 30.490 series de Walmart para elegir el método de pronóstico adecuado para cada una.',
+ g6r:'App web gratuita',
+ g6d:'ABC-XYZ, stock de seguridad, punto de pedido y MRP con explosión de BOM, todo en el navegador.',
  st0:'<h2>Problemas que ya resolví</h2><p>Empiece por lo que traba la operación hoy. Viví cada uno desde adentro y lo resolví con datos.</p>',
  pn1:'<q>El informe semanal de compras tomaba 4 horas.</q><span>Paneles con datos de SAP S/4HANA en Musashi: bajó a 1 hora por semana.</span><b>Análisis de datos y BI →</b>',
  pn2:'<q>El archivo del ERP llega con errores y nadie sabe en qué fila.</q><span>Un robot con 86 reglas de calidad encontró 90 de 90 errores plantados en 15 segundos.</span><b>IA aplicada →</b>',
@@ -648,4 +680,61 @@ addEventListener('pagereveal',e=>{
   if(!e.viewTransition)return;
   try{const a=navigation.activation;if(a&&a.from&&depth(a.entry.url)<depth(a.from.url))e.viewTransition.types.add('back');}catch(_){}
 });
+})();
+
+/* ============================================================
+   V7 · galeria "quem está por trás": a faixa sob o mouse (ou tocada,
+   ou com foco do teclado) expande; o vídeo só carrega quando a faixa abre
+   ============================================================ */
+(()=>{
+const gal=document.querySelector('.gal'); if(!gal)return;
+const items=[...gal.querySelectorAll('.gi')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer=null;
+const open=it=>{
+  if(it.classList.contains('on'))return;
+  items.forEach(o=>{
+    const on=o===it;
+    o.classList.toggle('on',on);
+    o.setAttribute('aria-expanded',on);
+    const v=o.querySelector('video');
+    if(v&&!on)v.pause();
+  });
+  const src=it.dataset.v;
+  if(!src)return;
+  let v=it.querySelector('video');
+  if(!v){
+    v=document.createElement('video');
+    Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'metadata'});
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+    v.addEventListener('loadeddata',()=>v.classList.add('ready'),{once:true});
+    v.src=src;
+    it.querySelector('img').after(v);
+  }
+  if(!RM)v.play().catch(()=>{});
+};
+items.forEach(it=>{
+  it.setAttribute('aria-expanded',it.classList.contains('on'));
+  it.addEventListener('mouseenter',()=>{clearTimeout(timer);timer=setTimeout(()=>open(it),70);});
+  it.addEventListener('mouseleave',()=>clearTimeout(timer));
+  it.addEventListener('focusin',()=>open(it));
+  it.addEventListener('click',e=>{if(!it.classList.contains('on')){e.preventDefault();e.stopPropagation();open(it);}},true);
+  it.addEventListener('keydown',e=>{
+    const i=items.indexOf(it);
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
+  });
+});
+/* as imagens das faixas vêm em data-src: carregam quando a galeria aparece ou,
+   no mais tardar, logo depois da carga da página, fora do caminho do LCP */
+const imgs=()=>gal.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
+const idle=fn=>('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:2000}):setTimeout(fn,300);
+if(document.readyState==='complete')idle(imgs);else addEventListener('load',()=>idle(imgs),{once:true});
+/* pausa o vídeo quando a galeria sai da tela (e carrega as imagens se ela aparecer antes) */
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)imgs();
+  const v=gal.querySelector('.gi.on video'); if(!v)return;
+  if(e.isIntersecting){if(!RM)v.play().catch(()=>{});}else v.pause();
+})).observe(gal);
+else imgs();
 })();
