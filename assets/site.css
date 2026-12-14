@@ -3,11 +3,17 @@
    PICTURE: retrato recortado sobre brilho quente no topo; abaixo, os sistemas rodando em vídeo.
    COLOUR and TYPE: preto puro, cinzas frios, dourado #c9a96e de destaque; Onest + JetBrains Mono.
    LAYOUT: faixa de aviso, nav, hero texto|foto, linhas de método, grade de projetos, miniaturas, trajetória, contato. */
+/* Reserva da Onest com métricas ajustadas: enquanto a fonte web não chega, o texto ocupa
+   o mesmo espaço, e a troca não empurra o hero (CLS apontado pelo Lighthouse em 13/12/2026). */
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 500;size-adjust:104%;ascent-override:93%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:"Onest Fallback DV";src:local("DejaVu Sans"),local("DejaVuSans");font-weight:100 500;size-adjust:92%;ascent-override:105%;descent-override:33%;line-gap-override:0%}
+@font-face{font-family:"Onest Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 900;size-adjust:101%;ascent-override:96%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:"Onest Fallback DV";src:local("DejaVu Sans Bold"),local("DejaVuSans-Bold");font-weight:600 900;size-adjust:84%;ascent-override:115%;descent-override:36%;line-gap-override:0%}
 :root{color-scheme:dark;--bg:#000;--s1:#07080a;--s2:#0c0d10;--s3:#121419;--line:#1d2127;--line2:#2a2f37;--ink:#fff;--soft:#c9cdd3;--mute:#8a8f98;--gold:#c9a96e;--gold2:#e0c48f;--rose:#d98a86;--green:#7db592;--tan:#d9a87a;--mono:"JetBrains Mono",ui-monospace,monospace}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,"Onest Fallback","Onest Fallback DV",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 em{font-style:normal;color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
@@ -36,7 +42,7 @@ nav .w{display:flex;align-items:center;gap:12px 22px;min-height:58px;flex-wrap:w
 .lang button[aria-pressed=true]{background:var(--gold);color:#15120c}
 
 /* botões */
-.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line2);background:var(--s2);color:var(--soft);font:500 14px/1 Onest,sans-serif;cursor:pointer;white-space:nowrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line2);background:var(--s2);color:var(--soft);font:500 14px/1 Onest,"Onest Fallback","Onest Fallback DV",sans-serif;cursor:pointer;white-space:nowrap}
 .b:hover{color:#fff;border-color:#3a414b}
 .b svg{width:15px;height:15px}
 .b.g{background:var(--gold);border-color:var(--gold);color:#15120c;font-weight:600}
@@ -53,7 +59,7 @@ nav .w{display:flex;align-items:center;gap:12px 22px;min-height:58px;flex-wrap:w
 .fr b{color:#fff;font-weight:500;font-size:15px;margin-right:6px}
 .fl{font:12px var(--mono);color:var(--mute);margin-right:2px}
 .co{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 4px;border:1px solid var(--line2);border-radius:999px;background:var(--s2);color:var(--soft);font-weight:500;font-size:14px;line-height:1.4;white-space:nowrap}
-.co i{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font:700 8px/1 Onest,sans-serif;color:#000;font-style:normal}
+.co i{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font:700 8px/1 Onest,"Onest Fallback","Onest Fallback DV",sans-serif;color:#000;font-style:normal}
 .lead{margin-top:22px;color:var(--soft);max-width:52ch;font-size:16.5px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .stat{margin-top:26px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -91,7 +97,7 @@ nav .w{display:flex;align-items:center;gap:12px 22px;min-height:58px;flex-wrap:w
 .pc .d{color:var(--soft);font-size:14.5px;max-width:58ch}
 .pc .u{font:12.5px var(--mono);color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.pill{display:inline-flex;align-items:center;gap:6px;font:12px Onest,sans-serif;color:var(--soft);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:12px Onest,"Onest Fallback","Onest Fallback DV",sans-serif;color:var(--soft);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.5)}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
 .pill.w8::before{background:var(--tan)}.pill.pv::before{background:var(--mute)}
 
@@ -110,7 +116,7 @@ nav .w{display:flex;align-items:center;gap:12px 22px;min-height:58px;flex-wrap:w
 .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin-top:28px}
 .th{position:relative;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;background:radial-gradient(circle at var(--x,70%) 40%,var(--c,#3b2f1c) 0,transparent 62%),linear-gradient(160deg,#16181d,#050506)}
 .th::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
-.th b{position:relative;z-index:1;font:800 clamp(17px,2.1vw,25px)/1.02 Onest,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 3px 14px rgba(0,0,0,.8);color:#f3f3f3}
+.th b{position:relative;z-index:1;font:800 clamp(17px,2.1vw,25px)/1.02 Onest,"Onest Fallback","Onest Fallback DV",sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 3px 14px rgba(0,0,0,.8);color:#f3f3f3}
 .th b+b{align-self:flex-end;text-align:right;font-size:clamp(20px,2.6vw,32px);color:#fff}
 .vi{display:grid;gap:8px;margin-top:10px}
 .vi h3{font-size:15px;font-weight:500;line-height:1.4}
@@ -200,7 +206,7 @@ footer a:hover{color:#fff}
 .hc .im{aspect-ratio:16/10;background:#050607;border-bottom:1px solid var(--line);overflow:hidden;display:block}
 .hc .im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .hc .num{aspect-ratio:16/10;display:grid;place-content:center;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(circle at 70% 25%,rgba(201,169,110,.16),transparent 60%),#050607}
-.hc .num b{font:600 clamp(36px,4vw,50px)/1 Onest,sans-serif;letter-spacing:-.03em;color:var(--gold)}
+.hc .num b{font:600 clamp(36px,4vw,50px)/1 Onest,"Onest Fallback","Onest Fallback DV",sans-serif;letter-spacing:-.03em;color:var(--gold)}
 .hc .num span{margin-top:8px;font:12px var(--mono);color:var(--mute)}
 .hc .in{padding:14px 16px 16px;display:grid;gap:8px;flex:1;align-content:start}
 .hc .k{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
