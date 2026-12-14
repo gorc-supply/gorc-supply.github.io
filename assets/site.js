@@ -4,20 +4,19 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
- st9:'<h2>Who is behind it</h2><p>Hover over or tap each strip: me, and the projects already live, on video.</p>',
- g0d:'I worked in warehousing, purchasing and controlling before I started coding. Today I plan demand and supply with SAP IBP, SAP certified, and turn what I saw in operations into working systems.',
+ g0d:'Hover over or tap the other strips to see the projects already live, on video.',
  g0a:'Get in touch',
  gpa:'See project',
  g1r:'Supply chain SaaS · live',
  g1d:'The supply chain department of a medical-device distributor as a service: forecasting, purchasing, lots, ANVISA and a read-only AI assistant.',
  g2r:'Data quality · private',
- g2d:'Checks the client\'s ERP file against 86 rules before loading. It caught 90 of 90 planted errors in 15 seconds.',
+ g2d:'Checks the client\'s ERP file before loading and hands back a list of what to fix at the source.',
  g3r:'Open data · Streamlit',
  g3d:'What Brazil\'s public sector pays for implants, from 6 open sources, with confidence intervals and a monthly refresh.',
  g4r:'Power BI · ANTAQ',
  g4d:'Five years of berthings at Brazilian ports, focused on Suape, with totals checked against ANTAQ\'s official figures.',
  g5r:'dbt · Databricks · Power BI',
- g5d:'Classifies Walmart\'s 30,490 series to pick the right forecasting method for each one.',
+ g5d:'From Walmart\'s raw data to a Power BI dashboard, with dbt and Databricks, to decide how to forecast each item.',
  g6r:'Free web app',
  g6d:'ABC-XYZ, safety stock, reorder point and MRP with BOM explosion, all in the browser.',
  st0:'<h2>Problems I have already solved</h2><p>Start with what is holding the operation back today. I lived each of these from the inside and solved it with data.</p>',
@@ -101,7 +100,7 @@ en:{
  t7:'<b>Neo4j</b><b>Music graph</b>',
  v7:'<h3>Graph-based music recommendation, with <em>every suggestion\'s score explained</em></h3><p>Users, songs, artists and genres become nodes in Neo4j, and the collaborative, content-based, social, hybrid and cold-start recommendations are written in plain Cypher over synthetic data with a fixed seed. A DIO challenge. <a href="https://github.com/gorc-supply/neo4j-music-recommendation">See on GitHub ↗</a></p><span class="pill pv">Done</span>',
  st4:'<h2>Experience</h2><p>Each place gave me one part of the chain: orders, purchasing, cost, inventory and planning.</p>',
- b1:'<h3>EY <small>Supply &amp; Operations Trainee</small><span>Aug 2026 – present</span></h3><p>Supply Chain &amp; Operations consulting with <em>SAP IBP</em>, in demand and supply planning routines. Officially SAP certified in SAP IBP since Dec 2026.</p>',
+ b1:'<h3>EY <small>Supply &amp; Operations Trainee</small><span>Aug 2026 – present</span></h3><p>Supply Chain &amp; Operations consulting with <em>SAP IBP</em>, in demand and supply planning routines.</p>',
  b2:'<h3>Musashi do Brasil <small>Procurement Intern</small><span>2025 – 2026</span></h3><p>Took part in rolling out <em>inventory MRP in SAP S/4HANA</em>, with better accuracy and fewer zero-stock materials, and cut the weekly procurement report from 4 hours to 1.</p>',
  b3:'<h3>Benteler Sistemas Automotivos <small>Controlling Intern</small><span>2024 – 2025</span></h3><p>Forecast, budget and gross margin, automated sales data consolidation, and the analysis that exposed a false improvement in electrode consumption.</p>',
  b4:'<h3>Hospital Universitário Oswaldo Cruz <small>Purchasing Intern</small><span>2023 – 2024</span></h3><p>Quotes and supplier comparisons for hospital supplies, weighing cost and quality.</p>',
@@ -162,20 +161,19 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
- st9:'<h2>Quién está detrás</h2><p>Pase el mouse o toque cada franja: yo y los proyectos que ya están en línea, en video.</p>',
- g0d:'Pasé por almacén, compras y control de gestión antes de programar. Hoy planifico demanda y suministro con SAP IBP, certificado por SAP, y convierto lo que vi en la operación en sistemas.',
+ g0d:'Pase el mouse o toque las otras franjas para ver, en video, los proyectos que ya están en línea.',
  g0a:'Hablar conmigo',
  gpa:'Ver proyecto',
  g1r:'SaaS de supply chain · en línea',
  g1d:'El departamento de supply chain de una distribuidora de OPME como servicio: pronóstico, compras, lotes, ANVISA y un asistente de IA que solo lee.',
  g2r:'Calidad de datos · privado',
- g2d:'Revisa el archivo del ERP del cliente con 86 reglas antes de la carga. Encontró 90 de 90 errores plantados en 15 segundos.',
+ g2d:'Revisa el archivo del ERP del cliente antes de la carga y devuelve la lista de lo que hay que corregir en el origen.',
  g3r:'Datos abiertos · Streamlit',
  g3d:'Cuánto paga el sector público por implantes, cruzando 6 fuentes abiertas, con intervalos de confianza y actualización mensual.',
  g4r:'Power BI · ANTAQ',
  g4d:'Cinco años de atraques en los puertos de Brasil, con foco en Suape, y totales verificados con los oficiales de ANTAQ.',
  g5r:'dbt · Databricks · Power BI',
- g5d:'Clasifica las 30.490 series de Walmart para elegir el método de pronóstico adecuado para cada una.',
+ g5d:'Del dato bruto de Walmart al panel de Power BI, con dbt y Databricks, para decidir cómo pronosticar cada ítem.',
  g6r:'App web gratuita',
  g6d:'ABC-XYZ, stock de seguridad, punto de pedido y MRP con explosión de BOM, todo en el navegador.',
  st0:'<h2>Problemas que ya resolví</h2><p>Empiece por lo que traba la operación hoy. Viví cada uno desde adentro y lo resolví con datos.</p>',
@@ -259,7 +257,7 @@ es:{
  t7:'<b>Neo4j</b><b>Música en grafo</b>',
  v7:'<h3>Recomendación de música en grafo, con <em>el score de cada sugerencia explicado</em></h3><p>Usuarios, canciones, artistas y géneros se vuelven nodos en Neo4j, y las recomendaciones colaborativa, por contenido, social, híbrida y de cold start están escritas en Cypher puro, sobre datos sintéticos con semilla fija. Desafío de DIO. <a href="https://github.com/gorc-supply/neo4j-music-recommendation">Ver en GitHub ↗</a></p><span class="pill pv">Concluido</span>',
  st4:'<h2>Trayectoria</h2><p>Cada lugar me dejó una parte de la cadena: pedidos, compras, costos, inventario y planificación.</p>',
- b1:'<h3>EY <small>Trainee de Supply &amp; Operations</small><span>ago/2026 – hoy</span></h3><p>Consultoría en Supply Chain &amp; Operations con <em>SAP IBP</em>, en las rutinas de planificación de demanda y suministro. Certificado oficial de SAP en SAP IBP desde dic/2026.</p>',
+ b1:'<h3>EY <small>Trainee de Supply &amp; Operations</small><span>ago/2026 – hoy</span></h3><p>Consultoría en Supply Chain &amp; Operations con <em>SAP IBP</em>, en las rutinas de planificación de demanda y suministro.</p>',
  b2:'<h3>Musashi do Brasil <small>Pasante de Suministros</small><span>2025 – 2026</span></h3><p>Participé en la implantación del <em>MRP de inventarios en SAP S/4HANA</em>, con más precisión y menos materiales en cero, y bajé el informe semanal de suministros de 4 horas a 1.</p>',
  b3:'<h3>Benteler Sistemas Automotivos <small>Pasante de Controlling</small><span>2024 – 2025</span></h3><p>Forecast, presupuesto y margen bruto, automatización de la consolidación de ventas y el análisis que desmontó una falsa mejora en el consumo de electrodos.</p>',
  b4:'<h3>Hospital Universitário Oswaldo Cruz <small>Pasante de Compras</small><span>2023 – 2024</span></h3><p>Cotizaciones y comparativos de proveedores de materiales hospitalarios, sopesando costo y calidad.</p>',
@@ -729,14 +727,14 @@ items.forEach(it=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
   });
 });
-/* as imagens das faixas vêm em data-src: carregam quando a galeria aparece ou,
-   no mais tardar, logo depois da carga da página, fora do caminho do LCP */
+/* as imagens das faixas (menos a foto) vêm em data-src e carregam no load da página.
+   V8: com a galeria no topo ela já aparece na carga, então carregar "quando aparece"
+   punha seis miniaturas na frente do LCP (home 89→86 no Lighthouse); no load fica igual à base */
 const imgs=()=>gal.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
-const idle=fn=>('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:2000}):setTimeout(fn,300);
-if(document.readyState==='complete')idle(imgs);else addEventListener('load',()=>idle(imgs),{once:true});
-/* pausa o vídeo quando a galeria sai da tela (e carrega as imagens se ela aparecer antes) */
+if(document.readyState==='complete')imgs();else addEventListener('load',imgs,{once:true});
+/* pausa o vídeo quando a galeria sai da tela */
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting)imgs();
+  if(e.isIntersecting&&document.readyState==='complete')imgs();
   const v=gal.querySelector('.gi.on video'); if(!v)return;
   if(e.isIntersecting){if(!RM)v.play().catch(()=>{});}else v.pause();
 })).observe(gal);

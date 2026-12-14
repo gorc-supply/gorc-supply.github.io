@@ -458,3 +458,22 @@ html:active-view-transition-type(back)::view-transition-new(root){animation:vtUn
   .gx b{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.gi,.gi>img,.gi>video,.gx{transition:none}}
+
+/* ============================================================
+   V8 · topo: texto em duas colunas e a galeria logo abaixo, no lugar da foto
+   ============================================================ */
+.hero .w{display:block;min-height:0}
+.hero .ht{padding:64px 0 34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:64px;row-gap:0;align-items:end}
+.hero .ht>h1{grid-column:1;grid-row:1}
+.hero .ht>.from{grid-column:1;grid-row:2}
+.hero .ht>.lead{grid-column:2;grid-row:1;margin:0;align-self:end}
+.hero .ht>.ctas{grid-column:2;grid-row:2;align-self:end}
+.hero .ht>.stat{grid-column:1/-1;grid-row:3;margin-top:28px}
+.hero .hg{padding-bottom:64px}
+.hero .gal{margin-top:0}
+@media(max-width:900px){
+  .hero .ht{display:flex;flex-direction:column;align-items:stretch;padding:44px 0 28px}
+  .hero .ht>.lead{margin-top:18px}
+  .hero .ht>.lead,.hero .ht>.ctas{align-self:auto} /* o align-self:end do grid empurrava os botões para a direita na coluna */
+  .hero .hg{padding-bottom:44px}
+}
