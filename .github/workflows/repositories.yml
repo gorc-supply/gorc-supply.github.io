@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
 
 concurrency:
   group: portfolio-public-repos
@@ -29,11 +29,17 @@ jobs:
             echo 'Aguardando o JSON inicial dos cards.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          prs=$(gh pr list --state open --limit 100 --json files --jq '.[].files[].path')
-          if grep -Fxq "$path" <<< "$prs"; then
-            echo 'O JSON já está em revisão.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
+          prs=$(gh api --paginate 'repos/{owner}/{repo}/pulls?state=open&per_page=100' \
+            --jq '.[] | [.number, .head.ref] | @tsv')
+          while IFS=$'\t' read -r number head; do
+            [[ -n "$number" ]] || continue
+            files=$(gh api --paginate "repos/{owner}/{repo}/pulls/$number/files?per_page=100" \
+              --jq '.[].filename')
+            if [[ "$head" == gpt/repos-* ]] || grep -Fxq "$path" <<< "$files"; then
+              echo "Atualização já em revisão no PR #$number." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done <<< "$prs"
           python3 .github/scripts/repositories.py
           if git diff --quiet -- "$path"; then
             echo 'Sem mudança.' >> "$GITHUB_STEP_SUMMARY"
@@ -41,7 +47,18 @@ jobs:
           fi
           branch="gpt/repos-${GITHUB_SHA:0:12}"
           remote=$(git ls-remote --heads origin "refs/heads/$branch")
-          if [[ -z "$remote" ]]; then
+          if [[ -n "$remote" ]]; then
+            # Uma tentativa anterior pode ter enviado a branch e falhado ao abrir o PR.
+            prior=$(gh pr list --head "$branch" --state all --json number --jq '.[].number')
+            if [[ -n "$prior" ]]; then
+              echo "Já houve uma proposta para esta base." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git fetch --depth=2 origin "refs/heads/$branch"
+            [[ $(git rev-parse FETCH_HEAD^) == "$GITHUB_SHA" ]]
+            [[ $(git diff --name-only HEAD FETCH_HEAD) == "$path" ]]
+            git diff --exit-code FETCH_HEAD -- "$path"
+          else
             git switch -c "$branch"
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -49,4 +66,7 @@ jobs:
             git commit -m "chore: refresh public repository metadata"
             git push origin "HEAD:refs/heads/$branch"
           fi
-          echo "[Revisar proposta existente para esta base]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "chore: refresh public repository metadata" \
+            --body "Atualização semanal automática dos repositórios públicos. O arquivo assets/repositories.json traz a data do último commit, a linguagem e o link de cada repositório. Confira o diff antes de integrar. A aprovação e o merge ficam com o responsável pelo portfólio.")
+          echo "[Revisar atualização semanal]($url)" >> "$GITHUB_STEP_SUMMARY"
