@@ -586,7 +586,7 @@ body[data-page="outros"]{--scene:url("../img/tech-outros.webp")}
 
 /* Reserva o espaço das listas longas até a aproximação da seção. */
 @media(max-width:900px){
-  #problemas,#metodo,#historias,#historia,#outros,#projetos:has(.tm){
+  #historias,#historia,#outros,#projetos:has(.tm){
     content-visibility:auto;
     contain-intrinsic-block-size:auto 900px;
     overflow-clip-margin:30px;
