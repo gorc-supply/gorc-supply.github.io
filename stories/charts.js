@@ -65,15 +65,14 @@
     box.className = "chart";
     host.appendChild(box);
     let last = 0;
-    const render = () => {
-      const w = Math.round(box.clientWidth);
+    const render = ([entry]) => {
+      const w = Math.round(entry.contentRect.width);
       if (!w || w === last) return;
       last = w;
       box.innerHTML = "";
       draw(box, w);
     };
     new ResizeObserver(render).observe(box);
-    render();
   }
   function table(host, head, rows) {
     const d = document.createElement("details");
