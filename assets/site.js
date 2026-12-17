@@ -6,6 +6,7 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
+ themeLight:"Light mode",
  networkAlt:"From the supplier to the warehouse, with routes to the hospital and the port.",
  supplier:"Supplier",
  storeNode:"Warehouse",
@@ -179,6 +180,7 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
+ themeLight:"Modo claro",
  networkAlt:"Del proveedor al almacén, con rutas al hospital y al puerto.",
  supplier:"Proveedor",
  storeNode:"Almacén",
@@ -719,7 +721,7 @@ const buildCF=()=>{
     tm.querySelector('.cf-count').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
     tm.querySelector('.cf-name').textContent=(arts[cur].querySelector('h3')||{}).textContent||'';
     [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));
-    items.forEach((it,i)=>it.querySelector('.cf-pill').setAttribute('aria-label',(arts[i].querySelector('h3')||{}).textContent||''));
+    items.forEach((it,i)=>it.querySelector('.cf-pill').setAttribute('aria-label',String(i+1).padStart(2,'0')+' '+(arts[i].querySelector('h3')?.textContent||'')));
   };
   const go=i=>{cur=(i+n)%n;layout();};
   tm.querySelector('.cf-prev').addEventListener('click',()=>go(cur-1));
@@ -820,6 +822,14 @@ else imgs();
   const compact=matchMedia('(max-width: 900px)');
   const button=document.querySelector('.flow-control');
   const canvas=map.querySelector('canvas');
+  const palette=getComputedStyle(map);
+  let pulse,spark;
+  function updateColors(){
+    pulse=palette.getPropertyValue('--pulse');
+    spark=palette.getPropertyValue('--spark');
+  }
+  updateColors();
+  document.addEventListener('themechange',updateColors);
   let ctx;
   let visible=false,paused=false,frame=0,clock=0,last=0;
   const paths=[
@@ -850,8 +860,8 @@ else imgs();
         if(Math.hypot(x-112,y-112)<38||Math.hypot(x-252,y-198)<38||Math.hypot(x-420,y-(i?308:88))<38)continue;
         ctx.beginPath();
         ctx.arc(x,y,3.5,0,2*Math.PI);
-        ctx.shadowColor='#ffb840';ctx.shadowBlur=11;
-        ctx.fillStyle='#fff4c8';ctx.fill();
+        ctx.shadowColor=spark;ctx.shadowBlur=11;
+        ctx.fillStyle=pulse;ctx.fill();
       }
     });
   }

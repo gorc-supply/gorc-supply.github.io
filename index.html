@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem('portfolio-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#faf8f3'}}catch{}</script>
+<link rel="stylesheet" href="assets/theme.css?v=20261217&r=theme1">
+<script defer src="assets/theme.js?v=20261217&r=theme1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Cunha · Dados e sistemas para supply chain</title>
 <meta name="description" content="Portfólio de Gabriel Cunha: dados, BI e desenvolvimento aplicados a compras, estoque e planejamento, com engenharia de dados (dbt, Databricks, Data Factory e Azure DevOps).">
@@ -20,17 +24,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217&r=tech3">
+<link rel="stylesheet" href="assets/site.css?v=20261217&r=theme1">
 </head>
 <body>
 
-<div class="bar" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+<div class="bar" role="region" id="availability" aria-labelledby="availability" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
 
 <nav aria-label="Principal">
   <div class="w">
     <a class="logo" href="#topo"><img src="img/gabriel.webp" alt=""><span class="nm">gabriel<span>.cunha</span></span></a>
     <div class="nl"><a href="#metodo" data-i="n1">Como trabalho</a><a href="#projetos" data-i="n2">Projetos</a><a href="#historias" data-i="n6">Histórias</a><a href="#trajetoria" data-i="n3">Trajetória</a><a href="#ferramentas" data-i="n4">Ferramentas</a></div>
-    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div><button type="button" class="theme-toggle" aria-pressed="false" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><span data-i="themeLight">Modo claro</span></button>
     <a class="b sm" href="curriculo.html" data-i="cv">Currículo</a>
   </div>
 </nav>
@@ -40,10 +44,34 @@
     <div class="ht">
       <div class="network">
         <span class="sql-original" data-i="networkAlt">Do fornecedor ao almoxarifado, com rotas para o hospital e o porto.</span>
-        <picture>
-          <source media="(max-width: 900px), (prefers-reduced-motion: reduce)" srcset="img/tech-network-t.webp 540w, img/tech-network.webp 1080w" sizes="(max-width: 480px) 92vw, 440px">
-          <img src="assets/network.svg" fetchpriority="high" width="540" height="396" alt="">
-        </picture>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 396" width="540" height="396">
+ <defs>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="var(--net-grid)" opacity=".14"/><circle r="1.7" fill="var(--net-grid)" opacity=".38"/></pattern>
+  <radialGradient id="fade"><stop stop-color="var(--white)"/><stop offset=".76" stop-color="var(--scene-mask)"/><stop offset="1"/></radialGradient>
+  <mask id="lens"><ellipse cx="270" cy="198" rx="300" ry="224" fill="url(#fade)"/></mask>
+  <radialGradient id="light"><stop stop-color="var(--net-light)" stop-opacity=".32"/><stop offset="1" stop-color="var(--net-light)" stop-opacity="0"/></radialGradient>
+  <g id="node">
+   <circle r="68" fill="url(#light)" stroke="none"/><circle r="39" fill="var(--net-ring)" stroke="var(--net-edge)"/>
+   <circle r="33" fill="var(--net-fill)" stroke="var(--net-route)"/><circle r="49" stroke="var(--net-branch)" stroke-opacity=".46" stroke-dasharray="1 6"/>
+  </g>
+  <g id="pin"><circle r="6" fill="var(--net-hub)" stroke="var(--net-link)"/><circle r="2" fill="var(--net-point)"/></g>
+ </defs>
+ <path fill="url(#grid)" mask="url(#lens)" d="M0 0H540V396H0z"/>
+ <g fill="none" stroke="var(--net-track)" stroke-width="1">
+  <path opacity=".6" d="M28 56H82L140 114M28 196H72L140 114M28 308H98L206 200H266M56 364H116L218 262H274L410 126M168 28L266 126V200M280 28L350 98H448L504 42M266 200H376L476 100M280 364V308L392 196H504M420 298L476 354H518M420 298H462L504 256M420 98H490L518 126"/>
+  <g stroke="var(--net-line)" stroke-width="2.4" stroke-linejoin="round">
+   <path d="M28 112H112L198 198H310L420 88H504M310 198L420 308H504"/>
+  </g>
+  <use href="#pin" x="28" y="56"/><use href="#pin" x="28" y="112"/><use href="#pin" x="28" y="196"/><use href="#pin" x="28" y="308"/><use href="#pin" x="98" y="308"/><use href="#pin" x="56" y="364"/><use href="#pin" x="168" y="28"/><use href="#pin" x="280" y="28"/><use href="#pin" x="504" y="42"/><use href="#pin" x="504" y="88"/><use href="#pin" x="504" y="196"/><use href="#pin" x="504" y="256"/><use href="#pin" x="504" y="308"/><use href="#pin" x="518" y="354"/><use href="#pin" x="280" y="364"/><use href="#pin" x="310" y="198"/>
+  <use href="#node" x="112" y="112"/><use href="#node" x="252" y="198"/><use href="#node" x="420" y="88"/><use href="#node" x="420" y="308"/>
+  <g stroke="var(--net-icon)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M94 127V99H100L102 112L114 105V112L130 104V127ZM101 119H103M112 119H114M123 119H125"/>
+   <path d="M233 213V193L252 181L271 193V213ZM241 213V196H263V213M242 202H262M242 208H262"/>
+   <path d="M414 71H426V82H437V94H426V105H414V94H403V82H414Z"/>
+   <path d="M401 307L420 300L439 307L432 320M408 320L401 307M408 304V295H432V304M420 295V289M420 301V315M401 323Q406 327 411 323T420 323T429 323T439 323"/>
+  </g>
+ </g>
+</svg>
         <canvas aria-hidden="true" width="540" height="396"></canvas>
         <span aria-hidden="true" data-i="supplier">Fornecedor</span>
         <span aria-hidden="true" data-i="storeNode">Almoxarifado</span>
@@ -290,6 +318,6 @@ GROUP BY classe_sb_diaria</code></pre>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
 <span hidden data-i="updatedLabel">Atualizado em</span>
-<script src="assets/site.js?v=20261217&r=tech3"></script>
+<script src="assets/site.js?v=20261217&r=theme1"></script>
 </body>
 </html>
