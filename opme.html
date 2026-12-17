@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem('portfolio-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#faf8f3'}}catch{}</script>
+<link rel="stylesheet" href="assets/theme.css?v=20261217&r=theme1">
+<script defer src="assets/theme.js?v=20261217&r=theme1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPME e saúde · Gabriel Cunha</title>
 <meta name="description" content="Sistemas para a cadeia de implantes ortopédicos e cardíacos (OPME): da compra e da rastreabilidade por lote na distribuidora ao risco escondido nos fornecedores de tier 2 e 3 e aos preços pagos pelo setor público.">
@@ -19,17 +23,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217">
+<link rel="preload" as="image" media="(max-width: 900px)" href="img/tech-opme-t.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=20261217&r=theme1">
 </head>
 <body data-page="opme">
 
-<div class="bar" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+<div class="bar" role="region" id="availability" aria-labelledby="availability" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
 
 <nav aria-label="Principal">
   <div class="w">
     <a class="logo" href="index.html" data-pg="index.html"><img src="img/gabriel.webp" alt=""><span class="nm">gabriel<span>.cunha</span></span></a>
     <div class="nl"><a href="index.html#metodo" data-pg="index.html#metodo" data-i="n1">Como trabalho</a><a href="index.html#projetos" data-pg="index.html#projetos" data-i="n2">Projetos</a><a href="index.html#historias" data-pg="index.html#historias" data-i="n6">Histórias</a><a href="index.html#trajetoria" data-pg="index.html#trajetoria" data-i="n3">Trajetória</a><a href="index.html#ferramentas" data-pg="index.html#ferramentas" data-i="n4">Ferramentas</a></div>
-    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div><button type="button" class="theme-toggle" aria-pressed="false" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><span data-i="themeLight">Modo claro</span></button>
     <a class="b sm" href="curriculo.html" data-i="cv">Currículo</a>
   </div>
 </nav>
@@ -131,7 +136,7 @@
 </section>
 </main>
 
-<footer><div class="w"><span>gabriel<span style="color:var(--gold)">.cunha</span> · Gabriel Oliveira da Rocha Cunha</span><a href="curriculo.html" data-i="cv3">Currículo →</a></div></footer>
+<footer><div class="w"><span class="credit"><span data-i="photoBy">Foto de</span> Tasha Kostyuk · Unsplash</span><span>gabriel<span style="color:var(--gold)">.cunha</span> · Gabriel Oliveira da Rocha Cunha</span><a href="curriculo.html" data-i="cv3">Currículo →</a></div></footer>
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
   <div class="mp">
@@ -145,6 +150,6 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
 <span hidden data-i="updatedLabel">Atualizado em</span>
-<script src="assets/site.js?v=20261217"></script>
+<script src="assets/site.js?v=20261217&r=theme1"></script>
 </body>
 </html>

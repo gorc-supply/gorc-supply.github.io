@@ -159,8 +159,8 @@
         const lv = s.values[n - 1];
         text(svg, X(n - 1) + 8, Y(lv) + 4 + (s.dy || 0), s.name, { class: "val" });
       });
-      const cross = el("line", { y1: m.t, y2: m.t + ih, stroke: "#5a616c", "stroke-width": 1, opacity: 0 }, svg);
-      const dots = o.series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: "#07080a", "stroke-width": 2, opacity: 0 }, svg));
+      const cross = el("line", { y1: m.t, y2: m.t + ih, stroke: "var(--mute)", "stroke-width": 1, opacity: 0 }, svg);
+      const dots = o.series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: "var(--s1)", "stroke-width": 2, opacity: 0 }, svg));
       const hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, class: "hit" }, svg);
       const move = (e) => {
         const r = svg.getBoundingClientRect();
@@ -197,7 +197,7 @@
         if (r.sub) text(svg, m.l - 12, y + 19, r.sub, { "text-anchor": "end", "font-size": 11 });
         el("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: r.color, "stroke-width": 2, "stroke-linecap": "round" }, svg);
         if (o.caps !== false) [r.lo, r.hi].forEach((v) => el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: r.color, "stroke-width": 2 }, svg));
-        el("circle", { cx: X(r.mid), cy: y, r: 5.5, fill: r.color, stroke: "#07080a", "stroke-width": 2 }, svg);
+        el("circle", { cx: X(r.mid), cy: y, r: 5.5, fill: r.color, stroke: "var(--s1)", "stroke-width": 2 }, svg);
         const hit = el("rect", { x: 0, y: y - row / 2, width: W, height: row, class: "hit" }, svg);
         bindTip(hit, `<b>${r.label}</b><br>${o.head ? o.head[0] : W8.range[0]}: <b>${o.fmt(r.lo)}</b><br>${o.head ? o.head[1] : W8.range[1]}: <b>${o.fmt(r.mid)}</b><br>${o.head ? o.head[2] : W8.range[2]}: <b>${o.fmt(r.hi)}</b>${r.note ? "<br>" + r.note : ""}`);
       });
