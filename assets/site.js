@@ -926,7 +926,7 @@ else imgs();
     if(!entry.isIntersecting)return;
     const el=entry.target;
     observer.unobserve(el);
-    if(reduce.matches)return;
+    if(reduce.matches || (compact.matches && el!==code))return;
     if(el===code){
       let count=0;
       animate(el,3200,p=>{
