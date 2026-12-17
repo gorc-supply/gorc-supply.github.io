@@ -10,17 +10,17 @@
 <meta property="og:title" content="Gabriel Cunha · Dados e sistemas para supply chain">
 <meta property="og:description" content="Projetos por tema: análise de dados e BI (com um lakehouse em dbt e Databricks), OPME e saúde, planejamento e estoque, engenharia de dados na Azure. Sistemas e painéis com prints, vídeos e código.">
 <meta property="og:url" content="https://gorc-supply.github.io/">
-<meta property="og:image" content="https://gorc-supply.github.io/img/og.png">
+<meta property="og:image" content="https://gorc-supply.github.io/img/og-index.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23c9a96e'%3Eg.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216">
+<link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261217">
 </head>
 <body>
 
-<div class="bar" data-i="bar">Disponível para vagas de <b>dados, BI e desenvolvimento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+<div class="bar" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
 
 <nav aria-label="Principal">
   <div class="w">
@@ -34,9 +34,9 @@
 <header class="hero" id="topo">
   <div class="w">
     <div class="ht">
-      <h1 data-i="h1">Dados e sistemas para quem compra, estoca e planeja.</h1>
+      <h1 data-i="h1">Dados para planejar a demanda e decidir o que comprar.</h1>
       <p class="from" data-i="from"><span class="fr"><b>Gabriel Cunha</b><span class="fl">hoje na</span><span class="co"><i aria-hidden="true" style="background:#ffe600">EY</i>EY</span></span><span class="fr"><span class="fl">antes</span><span class="co"><i aria-hidden="true" style="background:#d98a86">M</i>Musashi</span><span class="co"><i aria-hidden="true" style="background:#7db592">B</i>Benteler</span><span class="co"><i aria-hidden="true" style="background:#8fb4d9">H</i>HUOC</span></span></p>
-      <p class="lead" data-i="lead">Passei anos dentro de almoxarifado, compras e controladoria antes de começar a programar. Hoje trabalho com SAP IBP e planejamento de demanda, e nas horas vagas transformo o que vi no chão de fábrica em sistema que roda de verdade.</p>
+      <p class="lead" data-i="lead">Trabalho com planejamento de demanda no SAP IBP. Antes, passei pelo almoxarifado, por compras e pela controladoria. Hoje uso SQL, Python e Power BI para investigar onde falta estoque, quando repor e de quem a operação depende.</p>
       <div class="ctas">
         <a class="b g" href="#projetos" data-i="seeproj">Ver projetos</a>
         <a class="b" href="https://github.com/gorc-supply"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
@@ -169,11 +169,11 @@
   <div class="st" data-i="st7"><h2>Histórias com dados</h2><p>O que cada painel diz, para quem tem cinco minutos: os gráficos, a conclusão e as ressalvas.</p></div>
   <div class="hs">
     <article class="hc">
-      <a class="num" href="stories/replenishment-ab.pt.html" data-story="replenishment-ab" aria-hidden="true" tabindex="-1"><b data-i="hb1">+3,1 pp</b><span data-i="hn1">fill rate · capital −15%</span></a>
+      <a class="num" href="stories/replenishment-ab.pt.html" data-story="replenishment-ab" aria-hidden="true" tabindex="-1"><b data-i="hb1">+3,1 pp</b><span data-i="hn1">atendimento médio por SKU</span></a>
       <div class="in">
         <div class="k" data-i="hk1">Supply chain · Teste A/B</div>
         <h3 data-i="ht1">Um teste A/B de duas políticas de reposição</h3>
-        <p data-i="hd1">Mín-máx contra previsão em 600 SKUs, com guardrail definido antes, CUPED, bootstrap e teste A/A. Termina numa recomendação por classe ABC.</p>
+        <p data-i="hd1">Comparei mínimo-máximo e Croston-SBA em 600 SKUs simulados. A taxa média de atendimento por SKU subiu 3,1 pontos percentuais, com 69% mais pedidos. Antes de trocar a política, eu calcularia o custo por pedido.</p>
         <div class="acts" data-i="ha1"><a class="b sm g" href="stories/replenishment-ab.pt.html" data-story="replenishment-ab">Ler</a><a class="b sm" href="https://github.com/gorc-supply/ab-test-replenishment">Código</a></div>
       </div>
     </article>
@@ -252,6 +252,6 @@
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
-<script src="assets/site.js?v=20261216"></script>
+<script src="assets/site.js?v=20261217"></script>
 </body>
 </html>
