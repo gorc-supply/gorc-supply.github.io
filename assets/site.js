@@ -6,6 +6,21 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
+ networkAlt:"From the supplier to the warehouse, with routes to the hospital and the port.",
+ supplier:"Supplier",
+ storeNode:"Warehouse",
+ hospitalNode:"Hospital",
+ portNode:"Port",
+ flowPause:"Pause flow",
+ flowPlay:"Play flow",
+ m5metric:"item-store sales series",
+ abmetric:"simulated SKUs in the A/B test",
+ sgmetric:"countries in the synthetic network",
+ photoBy:"Photo by",
+ queryHeading:"How does demand change from daily to weekly?",
+ queryText:"Before choosing a forecast, I group M5 series by demand pattern. This excerpt calculates each class’s share at daily level. The full query repeats the analysis by week.",
+ queryLink:"View full SQL",
+ metricNumber:"30,490",
  updatedLabel:"Updated on",
  g0d:'Hover over or tap the other strips to see the projects already live, on video.',
  g0a:'Get in touch',
@@ -164,6 +179,21 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
+ networkAlt:"Del proveedor al almacén, con rutas al hospital y al puerto.",
+ supplier:"Proveedor",
+ storeNode:"Almacén",
+ hospitalNode:"Hospital",
+ portNode:"Puerto",
+ flowPause:"Pausar flujo",
+ flowPlay:"Animar flujo",
+ m5metric:"series de ventas por artículo y tienda",
+ abmetric:"SKU simulados en la prueba A/B",
+ sgmetric:"países en la red sintética",
+ photoBy:"Foto de",
+ queryHeading:"¿Cómo cambia la demanda al pasar de días a semanas?",
+ queryText:"Antes de elegir el pronóstico, agrupo las series M5 por patrón de demanda. Este fragmento calcula la proporción de cada clase a escala diaria. La consulta completa repite el análisis por semana.",
+ queryLink:"Ver SQL completo",
+ metricNumber:"30.490",
  updatedLabel:"Actualizado el",
  g0d:'Pase el mouse o toque las otras franjas para ver, en video, los proyectos que ya están en línea.',
  g0a:'Hablar conmigo',
@@ -515,12 +545,22 @@ function renderUpdates(){
     if(!line.isConnected)card.append(line);
   });
 }
-window.addEventListener('load',()=>{
+function loadDates(){
   fetch('assets/repositories.json',{credentials:'omit'})
     .then(response=>response.ok ? response.json() : null)
     .then(data=>{repositories=data;renderUpdates();})
     .catch(()=>{}); // The project links work offline without dates.
-},{once:true});
+}
+const stories=document.getElementById('historias');
+if(stories && !PG){
+  const datesObserver=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      datesObserver.disconnect();
+      loadDates();
+    }
+  },{rootMargin:'600px'});
+  datesObserver.observe(stories);
+}else window.addEventListener('load',loadDates,{once:true});
 const setLang=l=>{
   if(!LS.includes(l))l='pt';
   lang=l; li=LS.indexOf(l);
@@ -770,4 +810,153 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){if(!RM)v.play().catch(()=>{});}else v.pause();
 })).observe(gal);
 else imgs();
+})();
+
+/* V9 · Rede de suprimentos. O desenho estático também funciona sem JS. */
+(()=>{
+  const map=document.querySelector('.network');
+  if(!map)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=matchMedia('(max-width: 900px)');
+  const button=document.querySelector('.flow-control');
+  const canvas=map.querySelector('canvas');
+  let ctx;
+  let visible=false,paused=false,frame=0,clock=0,last=0;
+  const paths=[
+    [[28,112],[112,112],[198,198],[310,198],[420,88],[504,88]],
+    [[28,112],[112,112],[198,198],[310,198],[420,308],[504,308]]
+  ].map(points=>{
+    let length=0;
+    const segments=points.slice(1).map(([x,y],i)=>{
+      const [x0,y0]=points[i],dx=x-x0,dy=y-y0;
+      const start=length;
+      length+=Math.hypot(dx,dy);
+      return {x0,y0,dx,dy,start,end:length};
+    });
+    return {segments,length};
+  });
+  function tick(now){
+    frame=requestAnimationFrame(tick);
+    if(now-last<40)return;
+    clock+=last?Math.min(90,now-last):0;
+    last=now;
+    ctx.clearRect(0,0,540,396);
+    paths.forEach(({segments,length},i)=>{
+      for(let j=0;j<3;j++){
+        const pos=(clock/15+(i+2*j)*length/6)%length;
+        const s=segments.find(v=>pos<v.end);
+        const t=(pos-s.start)/(s.end-s.start);
+        const x=s.x0+s.dx*t,y=s.y0+s.dy*t;
+        if(Math.hypot(x-112,y-112)<38||Math.hypot(x-252,y-198)<38||Math.hypot(x-420,y-(i?308:88))<38)continue;
+        ctx.beginPath();
+        ctx.arc(x,y,3.5,0,2*Math.PI);
+        ctx.shadowColor='#ffb840';ctx.shadowBlur=11;
+        ctx.fillStyle='#fff4c8';ctx.fill();
+      }
+    });
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    last=0;
+    if(!compact.matches&&!reduce.matches)ctx??=canvas.getContext('2d');
+    button.hidden=!ctx||compact.matches||reduce.matches;
+    if(button.hidden)ctx?.clearRect(0,0,540,396);
+    else if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
+  button.addEventListener('click',()=>{
+    paused=!paused;
+    button.classList.toggle('paused',paused);
+    sync();
+  });
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(map);
+  compact.addEventListener('change',sync);
+  reduce.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+
+  // Os ícones ficam abaixo da dobra e não disputam o carregamento do hero.
+  const tools=document.getElementById('ferramentas');
+  const icons=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    icons.disconnect();
+    tools.querySelectorAll('use[data-icon]').forEach(use=>{
+      use.setAttribute('href','assets/tools.svg#'+use.dataset.icon);
+    });
+  },{rootMargin:'900px'});
+  icons.observe(tools);
+
+  // A leitura assistiva recebe o SQL inteiro, sem atualizações por caractere.
+  const code=document.querySelector('.terminal code');
+  const source=code.textContent;
+  const painted=document.createElement('span');
+  painted.setAttribute('aria-hidden','true');
+  const original=document.createElement('span');
+  original.className='sql-original';
+  original.textContent=source;
+  code.replaceChildren(original,painted);
+  function show(n){
+    const frag=document.createDocumentFragment();
+    source.slice(0,n).split(/\b(SELECT|AS|COUNT|ROUND|SUM|OVER|FROM|GROUP BY)\b/g).forEach((part,i)=>{
+      const token=document.createElement(i%2?'strong':'span');
+      token.textContent=part;frag.append(token);
+    });
+    if(n<source.length){
+      frag.lastChild.className='cursor';
+      const rest=document.createElement('span');
+      rest.className='pending';rest.textContent=source.slice(n);frag.append(rest);
+    }
+    painted.replaceChildren(frag);
+  }
+  show(source.length);
+  const numbers=[...document.querySelectorAll('.metrics b')];
+  const format=()=>new Intl.NumberFormat(document.documentElement.lang);
+  const effects=new Map();
+  function animate(el,duration,render){
+    let start;
+    function step(now){
+      start??=now;
+      const progress=Math.min(1,(now-start)/duration);
+      render(progress);
+      if(progress<1)effects.set(el,requestAnimationFrame(step));
+      else effects.delete(el);
+    }
+    effects.set(el,requestAnimationFrame(step));
+  }
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target;
+    observer.unobserve(el);
+    if(reduce.matches)return;
+    if(el===code){
+      let count=0;
+      animate(el,3200,p=>{
+        const n=Math.floor(source.length*p);
+        if(n!==count){show(n);count=n;}
+      });
+    }else{
+      const end=Number(el.textContent.replace(/\D/g,''));
+      const label=el.textContent,formatter=format();
+      const wrapper=document.createElement('span');
+      wrapper.setAttribute('aria-hidden','true');
+      const sr=original.cloneNode(false);sr.textContent=label;
+      el.replaceChildren(sr,wrapper);
+      animate(el,850,p=>{
+        if(p===1){if(wrapper.isConnected)el.textContent=label;return;}
+        const value=formatter.format(Math.round(end*(1-(1-p)**3)));
+        if(wrapper.textContent!==value)wrapper.textContent=value;
+      });
+    }
+  }),{threshold:0.3});
+  [code,...numbers].forEach(el=>observer.observe(el));
+  function finish(){
+    for(const [el,id] of effects){
+      cancelAnimationFrame(id);
+      if(el===code)show(source.length);
+      else if(el.querySelector('.sql-original'))el.textContent=el.firstChild.textContent;
+    }
+    effects.clear();
+  }
+  reduce.addEventListener('change',finish);
+  document.addEventListener('visibilitychange',finish);
+  document.querySelector('.lang').addEventListener('click',finish,true);
 })();

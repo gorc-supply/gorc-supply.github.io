@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217">
+<link rel="stylesheet" href="assets/site.css?v=20261217&r=tech">
 </head>
 <body>
 
@@ -38,6 +38,19 @@
 <header class="hero" id="topo">
   <div class="w">
     <div class="ht">
+      <div class="network">
+        <span class="sql-original" data-i="networkAlt">Do fornecedor ao almoxarifado, com rotas para o hospital e o porto.</span>
+        <picture>
+          <source media="(max-width: 900px), (prefers-reduced-motion: reduce)" srcset="img/tech-network-t.webp 540w, img/tech-network.webp 1080w" sizes="(max-width: 480px) 92vw, 440px">
+          <img src="assets/network.svg" fetchpriority="high" width="540" height="396" alt="">
+        </picture>
+        <canvas aria-hidden="true" width="540" height="396"></canvas>
+        <span aria-hidden="true" data-i="supplier">Fornecedor</span>
+        <span aria-hidden="true" data-i="storeNode">Almoxarifado</span>
+        <span aria-hidden="true" data-i="hospitalNode">Hospital</span>
+        <span aria-hidden="true" data-i="portNode">Porto</span>
+      </div>
+      <button class="flow-control" type="button" hidden><span data-i="flowPause">Pausar fluxo</span><span data-i="flowPlay">Animar fluxo</span></button>
       <h1 data-i="h1">Dados para planejar a demanda e decidir o que comprar.</h1>
       <p class="from" data-i="from"><span class="fr"><b>Gabriel Cunha</b><span class="fl">hoje na</span><span class="co"><i aria-hidden="true" style="background:#ffe600">EY</i>EY</span></span><span class="fr"><span class="fl">antes</span><span class="co"><i aria-hidden="true" style="background:#d98a86">M</i>Musashi</span><span class="co"><i aria-hidden="true" style="background:#7db592">B</i>Benteler</span><span class="co"><i aria-hidden="true" style="background:#8fb4d9">H</i>HUOC</span></span></p>
       <p class="lead" data-i="lead">Trabalho com planejamento de demanda no SAP IBP. Antes, passei pelo almoxarifado, por compras e pela controladoria. Hoje uso SQL, Python e Power BI para investigar onde falta estoque, quando repor e de quem a operação depende.</p>
@@ -48,11 +61,16 @@
       </div>
       <p class="stat mono" data-i="stat"><span><b>4</b> sistemas no ar</span><span><b>6</b> fontes de dados abertos</span><span><b>3+</b> anos em supply</span><span><b>880h+</b> em dados</span><span><b>SAP IBP</b> certificado</span></p>
     </div>
+    <div class="metrics">
+      <a href="https://github.com/gorc-supply/supply-chain-lakehouse#readme"><small>M5 · Walmart <i aria-hidden="true">↗</i></small><b data-i="metricNumber">30.490</b><span data-i="m5metric">séries de vendas por item e loja</span></a>
+      <a href="https://github.com/gorc-supply/ab-test-replenishment#readme"><small>A/B · OPME <i aria-hidden="true">↗</i></small><b>600</b><span data-i="abmetric">SKUs simulados no teste A/B</span></a>
+      <a href="https://github.com/gorc-supply/supplygraph-opme#readme"><small>SupplyGraph <i aria-hidden="true">↗</i></small><b>17</b><span data-i="sgmetric">países na rede sintética</span></a>
+    </div>
   </div>
   <div class="w hg">
     <div class="gal">
       <figure class="gi on" tabindex="0">
-        <img src="img/gabriel-faixa.webp" alt="Gabriel Cunha" width="900" height="1100" fetchpriority="high">
+        <img src="img/gabriel-faixa.webp" alt="Gabriel Cunha" width="900" height="1100" decoding="async">
         <figcaption><span class="gv">Gabriel Cunha<em>EY</em></span>
           <div class="gx"><i></i><b>Gabriel Cunha</b><small>Supply Chain · dados · sistemas</small><p data-i="g0d">Passe o mouse ou toque nas outras faixas para ver, em vídeo, os projetos que já estão no ar.</p><a class="b sm g" href="#contato" data-i="g0a">Falar comigo</a></div></figcaption>
       </figure>
@@ -215,12 +233,27 @@
 
 <section class="sec" id="ferramentas">
   <div class="st" data-i="st5"><h2>Ferramentas</h2><p>Tudo aqui aparece em pelo menos um projeto ou rotina de trabalho.</p></div>
+  <div class="sample">
+    <div><h3 data-i="queryHeading">Como a demanda muda de um dia para uma semana?</h3>
+      <p data-i="queryText">Antes de escolher a previsão, agrupo as séries do M5 por padrão de demanda. Este trecho calcula a participação de cada classe no dia. A consulta completa repete a análise por semana.</p>
+      <a href="https://github.com/gorc-supply/supply-chain-lakehouse/blob/main/docs/resultados/05-intermitencia.sql"><span data-i="queryLink">Ver SQL completo</span> ↗</a>
+    </div>
+    <div class="terminal"><div><i aria-hidden="true"></i>05-intermitencia.sql</div>
+      <pre><code>SELECT
+    'diario' AS grao,
+    classe_sb_diaria AS classe,
+    COUNT(*) AS series,
+    ROUND(COUNT(*) / SUM(COUNT(*)) OVER (), 4) AS participacao
+FROM workspace.m5_marts.mart_intermitencia
+GROUP BY classe_sb_diaria</code></pre>
+    </div>
+  </div>
   <div class="tools">
-    <div class="tg"><code data-i="tg1">dados</code><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">DuckDB</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">Neo4j</span><span class="chip">Cypher</span><span class="chip">Graph Data Science</span><span class="chip">pandera</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span></div></div>
-    <div class="tg"><code>bi</code><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Streamlit</span><span class="chip">ECharts</span><span class="chip" data-i="ch1">Excel e VBA</span></div></div>
-    <div class="tg"><code>dev</code><div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Playwright</span><span class="chip">Cloudflare</span><span class="chip">Godot</span></div></div>
-    <div class="tg"><code>cloud</code><div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Azure Databricks</span><span class="chip">Delta Lake</span><span class="chip">Unity Catalog</span><span class="chip">ADLS Gen2</span><span class="chip">Azure DevOps</span><span class="chip">ARM · Bicep</span></div></div>
-    <div class="tg"><code data-i="tg4">erp e supply</code><div class="chips"><span class="chip" data-i="ch2">SAP S/4HANA MM e MRP</span><span class="chip">SAP IBP</span><span class="chip">SAP GUI Scripting</span><span class="chip">ABC-XYZ</span><span class="chip" data-i="ch3">Estoque de segurança</span><span class="chip">Lean Six Sigma Yellow Belt</span></div></div>
+    <div class="tg"><code data-i="tg1">dados</code><div class="chips"><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="python"/></svg><span>Python</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="pandas"/></svg><span>Pandas</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="polars"/></svg><span>Polars</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="duckdb"/></svg><span>DuckDB</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area0"/></svg><span>SQL</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area0"/></svg><span>dbt</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="neo4j"/></svg><span>Neo4j</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area0"/></svg><span>Cypher</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area0"/></svg><span>Graph Data Science</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area0"/></svg><span>pandera</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="pytest"/></svg><span>pytest</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="githubactions"/></svg><span>GitHub Actions</span></span></div></div>
+    <div class="tg"><code>bi</code><div class="chips"><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area1"/></svg><span>Power BI</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area1"/></svg><span>DAX</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area1"/></svg><span>Power Query</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="streamlit"/></svg><span>Streamlit</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area1"/></svg><span>ECharts</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area1"/></svg><span data-i="ch1">Excel e VBA</span></span></div></div>
+    <div class="tg"><code>dev</code><div class="chips"><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="typescript"/></svg><span>TypeScript</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="react"/></svg><span>React</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="vite"/></svg><span>Vite</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="tailwindcss"/></svg><span>Tailwind</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="postgresql"/></svg><span>PostgreSQL</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="supabase"/></svg><span>Supabase</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area2"/></svg><span>Playwright</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="cloudflare"/></svg><span>Cloudflare</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area2"/></svg><span>Godot</span></span></div></div>
+    <div class="tg"><code>cloud</code><div class="chips"><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>Azure Data Factory</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="databricks"/></svg><span>Azure Databricks</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>Delta Lake</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>Unity Catalog</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>ADLS Gen2</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>Azure DevOps</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area3"/></svg><span>ARM · Bicep</span></span></div></div>
+    <div class="tg"><code data-i="tg4">erp e supply</code><div class="chips"><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="sap"/></svg><span data-i="ch2">SAP S/4HANA MM e MRP</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="sap"/></svg><span>SAP IBP</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="sap"/></svg><span>SAP GUI Scripting</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area4"/></svg><span>ABC-XYZ</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area4"/></svg><span data-i="ch3">Estoque de segurança</span></span><span class="chip"><svg aria-hidden="true" width="20" height="20"><use data-icon="area4"/></svg><span>Lean Six Sigma Yellow Belt</span></span></div></div>
   </div>
   <div class="edu" data-i="edu">
     <div><b>Bacharelado em Administração</b><span>FCAP/UPE · 2023 – 2026</span></div>
@@ -257,6 +290,6 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
 <span hidden data-i="updatedLabel">Atualizado em</span>
-<script src="assets/site.js?v=20261217"></script>
+<script src="assets/site.js?v=20261217&r=tech"></script>
 </body>
 </html>
