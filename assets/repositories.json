@@ -24,16 +24,6 @@
     "updated": "2026-11-30T19:18:43Z",
     "url": "https://github.com/gorc-supply/dio-azure-databricks-04-adf-devops"
   },
-  "gorc-supply": {
-    "language": "Python",
-    "updated": "2026-12-17T13:25:47Z",
-    "url": "https://github.com/gorc-supply/gorc-supply"
-  },
-  "gorc-supply.github.io": {
-    "language": "HTML",
-    "updated": "2026-12-17T17:37:11Z",
-    "url": "https://github.com/gorc-supply/gorc-supply.github.io"
-  },
   "kit-estoque-mrp": {
     "language": "TypeScript",
     "updated": "2026-12-17T16:10:17Z",

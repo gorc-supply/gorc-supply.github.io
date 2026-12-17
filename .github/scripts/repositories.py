@@ -4,6 +4,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 OWNER = "gorc-supply"
+# Repositórios que nenhum card usa e que mudam sozinhos (o próprio site e o
+# README do perfil, regerado todo dia). Sem eles, a automação não abre PR à toa.
+SKIP = {OWNER + ".github.io", OWNER}
 
 
 def api(path):
@@ -20,7 +23,7 @@ def snapshot():
     while True:
         repos = api(f"users/{OWNER}/repos?type=owner&per_page=100&page={page}")
         for repo in repos:
-            if repo["private"] or repo["owner"]["login"] != OWNER:
+            if repo["private"] or repo["owner"]["login"] != OWNER or repo["name"] in SKIP:
                 continue
             name = repo["name"]
             commits = api(f"repos/{OWNER}/{name}/commits?per_page=1")
