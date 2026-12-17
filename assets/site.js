@@ -6,6 +6,7 @@ const co=(c,t,x)=>`<span class="co"><i aria-hidden="true" style="background:${c}
 const EY=co('#ffe600','EY','EY'),MU=co('#d98a86','Musashi','M'),BE=co('#7db592','Benteler','B'),HU=co('#8fb4d9','HUOC','H');
 const T={
 en:{
+ updatedLabel:"Updated on",
  g0d:'Hover over or tap the other strips to see the projects already live, on video.',
  g0a:'Get in touch',
  gpa:'See project',
@@ -163,6 +164,7 @@ en:{
  certs2:'<h3>Microsoft Azure certifications · DIO</h3><div class="cb"><div class="ch"><i>DIO · bootcamp</i><span class="sp">sponsored by Microsoft</span></div><b>Microsoft AI for Tech – Azure Databricks</b><p>Certified skills: Azure, Azure Databricks, Microsoft Fabric and Azure Data Factory. All four hands-on challenges are published on GitHub.</p><span>Bootcamp · Nov 30, 2026 · 30 h · code HLQXPLON</span></div><div class="cg c4"><div><a class="ci" href="https://www.dio.me/certificate/ITMLLSAL"><img src="img/dio-fundamentos-azure.webp" alt="DIO certificate for the Fundamentos do Azure module, 7 hours, November 29, 2026" loading="lazy"></a><i>DIO · module</i><b>Fundamentos do Azure</b><p>Azure fundamentals</p><span>Nov 29, 2026 · 7 h · <a href="https://www.dio.me/certificate/ITMLLSAL">ITMLLSAL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/C1GSUM7J"><img src="img/dio-recursos-azure.webp" alt="DIO certificate for the Explorando os Recursos do Azure module, 8 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Explorando os Recursos do Azure</b><p>Exploring Azure resources</p><span>Nov 30, 2026 · 8 h · <a href="https://www.dio.me/certificate/C1GSUM7J">C1GSUM7J ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JVCTF0BL"><img src="img/dio-databricks.webp" alt="DIO certificate for the Dominando o Databricks module, 6 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Dominando o Databricks</b><p>Mastering Databricks</p><span>Nov 30, 2026 · 6 h · <a href="https://www.dio.me/certificate/JVCTF0BL">JVCTF0BL ↗</a></span></div><div><a class="ci" href="https://www.dio.me/certificate/JJXASKBJ"><img src="img/dio-fabric-devops.webp" alt="DIO certificate for the Implementação de Fabric e DevOps module, 7 hours, November 30, 2026" loading="lazy"></a><i>DIO · module</i><b>Implementação de Fabric e DevOps</b><p>Implementing Fabric and DevOps. Fabric was course content only; it is not used in the projects.</p><span>Nov 30, 2026 · 7 h · <a href="https://www.dio.me/certificate/JJXASKBJ">JJXASKBJ ↗</a></span></div></div>'
 },
 es:{
+ updatedLabel:"Actualizado el",
  g0d:'Pase el mouse o toque las otras franjas para ver, en video, los proyectos que ya están en línea.',
  g0a:'Hablar conmigo',
  gpa:'Ver proyecto',
@@ -493,6 +495,32 @@ $('lbx').addEventListener('click',closeLb);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(lb.classList.contains('on'))closeLb(); else if(md.classList.contains('on'))close();});
 const cp=$('copy');
 if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cp.dataset.mail);cp.textContent=U[lang].copied;}catch(e){cp.textContent=cp.dataset.mail;}setTimeout(()=>cp.textContent=U[lang].copy,2400);});
+// Only read the static snapshot published with the site.
+let repositories;
+function renderUpdates(){
+  if(!repositories)return;
+  const format=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeZone:'America/Sao_Paulo'});
+  const label=document.querySelector('[data-i="updatedLabel"]').textContent;
+  document.querySelectorAll('article a[href^="https://github.com/gorc-supply/"]').forEach(link=>{
+    const repo=repositories[link.pathname.split('/')[2]];
+    if(!repo || repo.url!==link.href || !Number.isFinite(Date.parse(repo.updated)))return;
+    const card=link.closest('.in, .vi');
+    if(!card)return;
+    const line=card.querySelector('.repo-date') || document.createElement('small');
+    line.className='repo-date';
+    const time=document.createElement('time');
+    time.dateTime=repo.updated;
+    time.textContent=format.format(new Date(repo.updated));
+    line.replaceChildren(repo.language ? repo.language+' · ' : '',label+' ',time);
+    if(!line.isConnected)card.append(line);
+  });
+}
+window.addEventListener('load',()=>{
+  fetch('assets/repositories.json',{credentials:'omit'})
+    .then(response=>response.ok ? response.json() : null)
+    .then(data=>{repositories=data;renderUpdates();})
+    .catch(()=>{}); // The project links work offline without dates.
+},{once:true});
 const setLang=l=>{
   if(!LS.includes(l))l='pt';
   lang=l; li=LS.indexOf(l);
@@ -506,6 +534,7 @@ const setLang=l=>{
   if(cp)cp.textContent=U[l].copy;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelector('.lang').setAttribute('aria-label',U[l].group);
+  renderUpdates();
   if(cur)fill(cur,true);
   if(window.fx)window.fx();
   try{localStorage.setItem('lang',l);}catch(e){}

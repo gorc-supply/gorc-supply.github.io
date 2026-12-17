@@ -488,3 +488,5 @@ html:active-view-transition-type(back)::view-transition-new(root){animation:vtUn
 .kp b{font-variant-numeric:tabular-nums}
 .bar b{color:var(--gold2)}
 ::selection{background:var(--gold2);color:var(--bg)}
+
+.repo-date{font:12px/1.5 var(--mono);color:var(--soft)}
