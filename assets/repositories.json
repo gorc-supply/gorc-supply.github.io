@@ -1,0 +1,72 @@
+{
+  "ab-test-replenishment": {
+    "language": "Python",
+    "updated": "2026-11-25T15:27:56Z",
+    "url": "https://github.com/gorc-supply/ab-test-replenishment"
+  },
+  "dio-azure-databricks-01-adf-custos": {
+    "language": "Python",
+    "updated": "2026-11-30T18:31:42Z",
+    "url": "https://github.com/gorc-supply/dio-azure-databricks-01-adf-custos"
+  },
+  "dio-azure-databricks-02-adf-redundancia": {
+    "language": "Python",
+    "updated": "2026-11-30T18:31:43Z",
+    "url": "https://github.com/gorc-supply/dio-azure-databricks-02-adf-redundancia"
+  },
+  "dio-azure-databricks-03-notebooks-devops": {
+    "language": "HTML",
+    "updated": "2026-11-30T18:31:45Z",
+    "url": "https://github.com/gorc-supply/dio-azure-databricks-03-notebooks-devops"
+  },
+  "dio-azure-databricks-04-adf-devops": {
+    "language": "Python",
+    "updated": "2026-11-30T19:18:43Z",
+    "url": "https://github.com/gorc-supply/dio-azure-databricks-04-adf-devops"
+  },
+  "gorc-supply": {
+    "language": "Python",
+    "updated": "2026-12-17T13:25:47Z",
+    "url": "https://github.com/gorc-supply/gorc-supply"
+  },
+  "gorc-supply.github.io": {
+    "language": "HTML",
+    "updated": "2026-12-17T16:10:20Z",
+    "url": "https://github.com/gorc-supply/gorc-supply.github.io"
+  },
+  "kit-estoque-mrp": {
+    "language": "TypeScript",
+    "updated": "2026-12-17T16:10:17Z",
+    "url": "https://github.com/gorc-supply/kit-estoque-mrp"
+  },
+  "neo4j-certified-professional": {
+    "language": null,
+    "updated": "2026-11-26T20:13:24Z",
+    "url": "https://github.com/gorc-supply/neo4j-certified-professional"
+  },
+  "neo4j-music-recommendation": {
+    "language": "Python",
+    "updated": "2026-11-26T11:11:44Z",
+    "url": "https://github.com/gorc-supply/neo4j-music-recommendation"
+  },
+  "raio-x-opme": {
+    "language": "Python",
+    "updated": "2026-12-17T16:15:13Z",
+    "url": "https://github.com/gorc-supply/raio-x-opme"
+  },
+  "raio-x-portuario": {
+    "language": "Python",
+    "updated": "2026-11-25T15:44:27Z",
+    "url": "https://github.com/gorc-supply/raio-x-portuario"
+  },
+  "supply-chain-lakehouse": {
+    "language": "Python",
+    "updated": "2026-12-17T14:38:33Z",
+    "url": "https://github.com/gorc-supply/supply-chain-lakehouse"
+  },
+  "supplygraph-opme": {
+    "language": "Python",
+    "updated": "2026-11-26T02:32:48Z",
+    "url": "https://github.com/gorc-supply/supplygraph-opme"
+  }
+}

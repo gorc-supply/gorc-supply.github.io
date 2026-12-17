@@ -9,17 +9,21 @@
 <meta property="og:title" content="OPME e saúde · Gabriel Cunha">
 <meta property="og:description" content="Sistemas para a cadeia de implantes ortopédicos e cardíacos (OPME): da compra e da rastreabilidade por lote na distribuidora ao risco escondido nos fornecedores de tier 2 e 3 e aos preços pagos pelo setor público.">
 <meta property="og:url" content="https://gorc-supply.github.io/opme.html">
-<meta property="og:image" content="https://gorc-supply.github.io/img/og.png">
+<meta property="og:image" content="https://gorc-supply.github.io/img/og-opme.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://gorc-supply.github.io/img/og-opme.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23c9a96e'%3Eg.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216">
+<link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261217">
 </head>
 <body data-page="opme">
 
-<div class="bar" data-i="bar">Disponível para vagas de <b>dados, BI e desenvolvimento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+<div class="bar" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
 
 <nav aria-label="Principal">
   <div class="w">
@@ -47,7 +51,7 @@
       <div class="m" data-i="sgm"><img src="img/sg-erp-x-grafo-t.webp" alt="Gráfico do SupplyGraph OPME que compara, por país, a parte da receita que não existe sem aquele país na visão do ERP (só tier 1) e na visão do grafo (rede completa): a China tem 0,4% numa e 43,6% na outra." width="1280" height="720"></div>
       <div class="in">
         <h3 data-i="sgh">supplygraph-opme <span class="pill">No ar</span></h3>
-        <p class="d" data-i="sgd">Qual fornecedor de tier 3 que eu nem conheço derruba metade da minha receita? Gêmeo digital em grafo (Neo4j) de uma cadeia de implantes que mostra <em>o fornecedor do fornecedor</em> que o ERP não vê, numa rede sintética calibrada com dados abertos reais.</p>
+        <p class="d" data-i="sgd"><em>Dois fornecedores garantem uma alternativa?</em> Segui os componentes de uma rede sintética de implantes no Neo4j. Encontrei fornecedores que dependiam da mesma origem. Aprendi a verificar a cadeia inteira antes de contar com uma segunda opção.</p>
         <div class="kp" data-i="sgkp"><div><b>0,4% → 43,6%</b><span>da receita não existe sem a China: visão do ERP × visão do grafo</span></div><div><b>66 de 224</b><span>componentes com 2+ fornecedores que, na prática, têm fonte única (29%)</span></div><div style="grid-column:1/-1"><b>10 de 10</b><span>maiores riscos de receita são fornecedores tier-2/3; o primeiro tier-1 é o 74º</span></div></div>
         <div class="chips"><span class="chip">Neo4j</span><span class="chip">Cypher</span><span class="chip">Graph Data Science</span><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">AuraDB</span></div>
         <div class="acts" data-i="sga"><a class="b sm g" href="https://supplygraph-opme.streamlit.app">Abrir demo ↗</a><a class="b sm" href="https://github.com/gorc-supply/supplygraph-opme">Código</a><a class="b sm" href="https://github.com/gorc-supply/supplygraph-opme/releases/download/v1.0-demo/supplygraph-demo-pt-1080p.mp4">Vídeo</a></div>
@@ -67,7 +71,7 @@
         <div class="m"><video src="video/raio-x-opme-tour.mp4" poster="img/rx-inicio-t.webp" muted loop playsinline autoplay preload="metadata" aria-label="Tour pelas telas do Raio-X OPME"></video></div>
         <div class="in">
           <h3 data-i="rxh">raio-x-opme <span class="pill">No ar</span></h3>
-          <p class="d" data-i="rxd">Quanto o setor público paga por implantes, cruzando <em>6 fontes abertas</em> num pipeline com validação.</p>
+          <p class="d" data-i="rxd"><em>Um estado paga mais pelo mesmo implante?</em> Agrupei compras públicas por código CATMAT e testei a robustez das diferenças. Nenhuma comparação entre estados passou em todos os critérios. Aprendi a investigar a especificação do item antes de apontar sobrepreço.</p>
           <div class="acts" data-i="rxa"><button class="b sm g" type="button" data-open="rx">Ver detalhes</button><a class="b sm" href="https://github.com/gorc-supply/raio-x-opme">Ver código</a><a class="b sm" href="https://raio-x-opme.streamlit.app">Abrir ↗</a></div>
         </div>
       </article>
@@ -140,6 +144,7 @@
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
-<script src="assets/site.js?v=20261216"></script>
+<span hidden data-i="updatedLabel">Atualizado em</span>
+<script src="assets/site.js?v=20261217"></script>
 </body>
 </html>

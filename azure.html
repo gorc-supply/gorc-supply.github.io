@@ -10,17 +10,21 @@
 <meta property="og:title" content="Engenharia de dados na Azure · Gabriel Cunha">
 <meta property="og:description" content="Quatro projetos na Azure: custos sob controle, ingestão de um ERP local para o Data Lake, notebooks no Databricks com IA e CI/CD, e Data Factory versionado no Azure DevOps.">
 <meta property="og:url" content="https://gorc-supply.github.io/azure.html">
-<meta property="og:image" content="https://gorc-supply.github.io/img/og.png">
+<meta property="og:image" content="https://gorc-supply.github.io/img/og-azure.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://gorc-supply.github.io/img/og-azure.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23c9a96e'%3Eg.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216">
+<link media="print" id="portfolio-fonts" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261217">
 </head>
 <body data-page="azure">
 
-<div class="bar" data-i="bar">Disponível para vagas de <b>dados, BI e desenvolvimento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
+<div class="bar" data-i="bar">Disponível para vagas em <b>dados, supply chain e planejamento</b>, remotas ou em Recife.<a href="#contato">Falar comigo →</a></div>
 
 <nav aria-label="Principal">
   <div class="w">
@@ -48,7 +52,7 @@
       <div class="m" data-open="az1"><img src="img/az1-dashboard-t.webp" alt="Dashboard do Desafio 1 no portal da Azure: atalhos de análise de custo e budgets, recursos do grupo e gráficos de execuções do pipeline nas últimas 24 horas." width="960" height="540" loading="lazy"></div>
       <div class="in">
         <h3 data-i="a1h">01 · Data Factory com governança de custos <span class="pill pv">Concluído</span></h3>
-        <p class="d" data-i="a1d">Saber quanto custa antes de criar: orçamento na assinatura antes de qualquer recurso, nomes no padrão CAF, tags com data de expiração, alerta e dashboard em templates ARM e scripts de Cloud Shell que criam e apagam tudo. É a lógica de um orçamento de compras: <em>o limite vem antes do pedido</em>.</p>
+        <p class="d" data-i="a1d"><em>Como acompanhar gastos desde a primeira execução?</em> Configurei orçamentos, alertas e um painel para o pipeline de teste no Azure Data Factory. Com templates ARM e scripts de limpeza, pude repetir o laboratório e remover os recursos no mesmo dia. Aprendi a planejar a desmontagem junto com a criação.</p>
         <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">ARM</span><span class="chip">Azure CLI</span><span class="chip">Cloud Shell</span><span class="chip">Azure Monitor</span><span class="chip">Cost Management</span></div>
         <div class="acts" data-i="a1a"><button class="b sm g" type="button" data-open="az1">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-01-adf-custos">GitHub</a></div>
       </div>
@@ -57,7 +61,7 @@
       <div class="m" data-open="az2"><img src="img/az2-pipeline-master-t.webp" alt="Pipeline pl_master no ADF Studio, com as etapas de lote, carga das tabelas ativas, validação dos arquivos e conferência das contagens." width="960" height="540" loading="lazy"></div>
       <div class="in">
         <h3 data-i="a2h">02 · Do ERP local ao Data Lake <span class="pill pv">Concluído</span></h3>
-        <p class="d" data-i="a2d">Um SQL Server no meu PC faz o papel do ERP do almoxarifado: materiais, fornecedores, pedidos de compra e movimentos de estoque. O Data Factory chega até ele por um <em>Self-hosted Integration Runtime</em>, sem abrir porta para a internet. Uma tabela de controle diz o que carregar, a raw guarda um arquivo por lote e por dia, a bronze padroniza nomes e tipos, e cada cópia é conferida e registrada num log no Azure SQL.</p>
+        <p class="d" data-i="a2d"><em>Como conferir se o estoque chegou inteiro ao data lake?</em> Copiei 11.385 linhas de um ERP fictício do SQL Server local para o Azure via Integration Runtime. Uma tabela de controle orientou as cargas e registrei as contagens por lote. Aprendi a conferir o destino antes de dar a cópia por concluída.</p>
         <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Self-hosted IR</span><span class="chip">ADLS Gen2</span><span class="chip">Azure SQL</span><span class="chip">Key Vault</span><span class="chip">SQL Server</span></div>
         <div class="acts" data-i="a2a"><button class="b sm g" type="button" data-open="az2">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-02-adf-redundancia">GitHub</a></div>
       </div>
@@ -66,7 +70,7 @@
       <div class="m" data-open="az3"><img src="img/az3-visualizacao-t.webp" alt="Notebook no Azure Databricks com o código em matplotlib e a curva de Pareto do consumo real, que mostra quantos materiais formam a classe A." width="960" height="516" loading="lazy"></div>
       <div class="in">
         <h3 data-i="a3h">03 · Notebooks com IA e CI/CD no Databricks <span class="pill pv">Concluído</span></h3>
-        <p class="d" data-i="a3d">Os mesmos arquivos entram no Unity Catalog e viram tabelas Delta bronze, silver e gold que respondem perguntas de MRP: cobertura do ponto de pedido, lead time real por fornecedor, pedidos atrasados e reclassificação ABC. Usei o Databricks Assistant e <em>registrei o que ele acertou e as falhas que ele achou no meu código</em>. Pull request com CI obrigatório e deploy por Asset Bundle, sem token pessoal.</p>
+        <p class="d" data-i="a3d"><em>Quais pedidos estão atrasados?</em> Transformei os arquivos de compras do ERP simulado em tabelas Delta no Databricks. Calculei prazos por fornecedor e identifiquei atrasos. Ao separar as regras dos notebooks, consegui testar os cálculos com pytest no Azure DevOps sem ligar um cluster.</p>
         <div class="chips"><span class="chip">Azure Databricks</span><span class="chip">Unity Catalog</span><span class="chip">Delta Lake</span><span class="chip">PySpark</span><span class="chip">Databricks Assistant</span><span class="chip">Azure DevOps</span><span class="chip">Asset Bundles</span></div>
         <div class="acts" data-i="a3a"><button class="b sm g" type="button" data-open="az3">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-03-notebooks-devops">GitHub</a></div>
       </div>
@@ -75,7 +79,7 @@
       <div class="m" data-open="az4"><img src="img/az4-ci-cd-t.webp" alt="Execução da esteira no Azure Pipelines depois do merge do pull request 5: estágios de CI e CD concluídos com sucesso." width="960" height="540" loading="lazy"></div>
       <div class="in">
         <h3 data-i="a4h">04 · Data Factory versionado no Azure DevOps <span class="pill pv">Concluído</span></h3>
-        <p class="d" data-i="a4d">Um Data Factory "legado", publicado direto em produção, foi ligado ao Azure Repos com importação dos recursos e passou a mudar só por pull request. A esteira valida tudo, exporta o template ARM com o pacote oficial da Microsoft e publica no factory de produção por <em>workload identity, sem segredo guardado</em>. É o mesmo controle de mudança que se espera de um cadastro mestre no ERP.</p>
+        <p class="d" data-i="a4d"><em>Como revisar uma mudança antes de publicá-la?</em> Importei os pipelines de um Data Factory de laboratório para o Azure Repos. Passei a revisar as alterações por pull request e a publicar o template ARM validado em outra instância. Aprendi a rastrear cada publicação até o código revisado.</p>
         <div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Azure Repos</span><span class="chip">Azure Pipelines</span><span class="chip">ARM</span><span class="chip">Bicep</span><span class="chip">Workload identity</span></div>
         <div class="acts" data-i="a4a"><button class="b sm g" type="button" data-open="az4">Ver prints</button><a class="b sm" href="https://github.com/gorc-supply/dio-azure-databricks-04-adf-devops">GitHub</a></div>
       </div>
@@ -109,6 +113,7 @@
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><div class="mh"><span id="lbc"></span><button class="b sm" type="button" id="lbx" data-i="close2">Fechar</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 
-<script src="assets/site.js?v=20261216"></script>
+<span hidden data-i="updatedLabel">Atualizado em</span>
+<script src="assets/site.js?v=20261217"></script>
 </body>
 </html>
