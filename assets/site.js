@@ -201,7 +201,7 @@ es:{
  rokp:'<div><b>86</b><span>reglas en 12 familias</span></div><div><b>90/90</b><span>errores plantados encontrados en 15 s</span></div><div><b>234</b><span>pruebas automatizadas</span></div><div><b>0</b><span>cambios en el archivo original</span></div>',
  roa:'<button class="b sm g" type="button" data-open="robo">Ver pantallas</button>',
  st7:'<h2>Historias con datos</h2><p>Lo que dice cada panel, para quien tiene cinco minutos: los gráficos, la conclusión y las salvedades.</p>',
- hn1:'atención media por SKU',ht1:'Un test A/B de dos políticas de reposición',hk1:'Supply chain · Test A/B',
+ hb1:'+3,1 pp', hn1:'atención media por SKU',ht1:'Un test A/B de dos políticas de reposición',hk1:'Supply chain · Test A/B',
  hd1:'Comparé mínimo-máximo y Croston-SBA en 600 SKU simulados. La tasa media de atención por SKU subió 3,1 puntos porcentuales con un 69 % más de pedidos. Antes de cambiar la política, calcularía el coste por pedido.',
  ha1:'<a class="b sm g" href="stories/replenishment-ab.es.html" data-story="replenishment-ab">Leer</a><a class="b sm" href="https://github.com/gorc-supply/ab-test-replenishment">Código</a>',
  ht2:'Los puertos de Brasil batieron un récord. Suape creció en valor, no en peso.',hk2:'Puertos · Power BI',hd2:'1.403,8 millones de toneladas en 2025, y por qué el buque espera 4,3 h en Suape frente a 26,4 h en sus vecinos.',
@@ -525,7 +525,7 @@ const setLang=l=>{
   if(!LS.includes(l))l='pt';
   lang=l; li=LS.indexOf(l);
   document.documentElement.lang=l==='pt'?'pt-BR':l;
-  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;e.innerHTML=l==='pt'?orig[k]:(T[l][k]??orig[k]);});
+  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;const next=l==='pt'?orig[k]:(T[l][k]??orig[k]);if(e.innerHTML!==next){e.innerHTML=next;delete e.dataset.split;}});
   document.querySelectorAll('[data-ia]').forEach(e=>{const k=e.dataset.ia;e.alt=l==='pt'?origAlt[k]:(T[l][k]??origAlt[k]);});
   document.title=l==='pt'?origTitle:(T[l]['tt_'+PG]||T[l].title);
   document.querySelectorAll('a[data-story]').forEach(a=>a.setAttribute('href','stories/'+a.dataset.story+(l==='en'?'':'.'+l)+'.html'));
@@ -592,11 +592,11 @@ const split=el=>{
 
 /* contador nos números do hero */
 const countUp=root=>{
-  if(RM||!root)return;
+  if(RM||!root||matchMedia('(max-width: 700px)').matches)return;
   root.querySelectorAll('b').forEach(b=>{
     const m=b.textContent.match(/^(\d+)(.*)$/); if(!m)return;
     const end=+m[1],suf=m[2],t0=performance.now(),dur=1100+end*0.6;
-    const step=t=>{const p=Math.min(1,(t-t0)/Math.min(dur,1800));b.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);};
+    const step=t=>{const p=Math.min(1,(t-t0)/Math.min(dur,1800));const value=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(b.textContent!==value)b.textContent=value;if(p<1)requestAnimationFrame(step);};
     requestAnimationFrame(step);
   });
 };
@@ -697,10 +697,10 @@ const buildCF=()=>{
 window.fx=()=>{
   document.querySelectorAll('main .st h2,.ph h1,.cta h2').forEach(accent);
   const h1=document.querySelector('.hero h1');
-  if(h1){accent(h1);split(h1);}
+  if(h1){accent(h1);if(!RM && !matchMedia('(max-width: 700px)').matches)split(h1);}
   if(first.done){if(cf)cf.layout();return;} // troca de idioma: o texto muda a altura dos cards
   first.done=true;
-  if(!RM&&h1)document.documentElement.classList.add('intro');
+  if(h1?.dataset.split)document.documentElement.classList.add('intro');
   countUp(document.querySelector('.stat'));
 };
 buildCF();
@@ -761,7 +761,7 @@ items.forEach(it=>{
 /* as imagens das faixas (menos a foto) vêm em data-src e carregam no load da página.
    V8: com a galeria no topo ela já aparece na carga, então carregar "quando aparece"
    punha seis miniaturas na frente do LCP (home 89→86 no Lighthouse); no load fica igual à base */
-const imgs=()=>gal.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
+const imgs=()=>gal.querySelectorAll('img[data-src]').forEach(i=>{i.decoding='async';i.fetchPriority='low';i.src=i.dataset.src;i.removeAttribute('data-src');});
 if(document.readyState==='complete')imgs();else addEventListener('load',imgs,{once:true});
 /* pausa o vídeo quando a galeria sai da tela */
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
