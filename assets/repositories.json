@@ -39,6 +39,11 @@
     "updated": "2026-11-26T11:11:44Z",
     "url": "https://github.com/gorc-supply/neo4j-music-recommendation"
   },
+  "portal-concursos": {
+    "language": "TypeScript",
+    "updated": "2026-12-29T23:55:04Z",
+    "url": "https://github.com/gorc-supply/portal-concursos"
+  },
   "raio-x-opme": {
     "language": "Python",
     "updated": "2026-12-17T16:15:13Z",
